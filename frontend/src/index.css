@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-800;
+  }
+
+  /* Prevent unwanted blinking text cursor on all non-editable elements */
+  *:not(input):not(textarea):not([contenteditable="true"]) {
+    caret-color: transparent;
+  }
+
+  /* Prevent accidental text highlighting on non-editable UI buttons and controls */
+  button, nav button, [role="button"] {
+    user-select: none;
+  }
+}

@@ -1,0 +1,64 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./prisma/dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Supplier {
+  supplierId                 String    @id
+  name                       String
+  description                String
+  contactEmail               String
+  qualityRating              Float
+  deliveryReliabilityPercent Float
+  deliverySpeedDays          Int
+  priceScore                 Float
+  updatedAt                  DateTime  @updatedAt
+  products                   Product[]
+}
+
+model Product {
+  productId    String   @id @default(uuid())
+  supplierId   String
+  supplier     Supplier @relation(fields: [supplierId], references: [supplierId], onDelete: Cascade)
+  name         String
+  category     String
+  priceUSD     Float
+  unit         String
+  stockAvailable Int
+}
+
+model OrderRecord {
+  orderId      String   @id
+  supplierId   String
+  supplierName String
+  productName  String
+  quantity     Int
+  totalCostUSD Float
+  orderedAt    String
+  status       String
+  notes        String
+}
+
+model UserProfile {
+  id                String   @id @default("primary")
+  name              String
+  email             String
+  role              String
+  avatarUrl         String?
+  autoRestockAlerts Boolean  @default(true)
+  emailNotifications Boolean @default(true)
+  language          String   @default("en")
+  updatedAt         DateTime @updatedAt
+}
+
+model Memory {
+  id        String   @id
+  content   String
+  category  String
+  metadata  String   // JSON stringified
+  createdAt String
+}
