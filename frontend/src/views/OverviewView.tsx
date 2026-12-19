@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
+import ReactDOM from 'react-dom';
 import { Building2, ShoppingCart, Award, Clock, ArrowUpRight, ShieldCheck, Sparkles } from 'lucide-react';
 import { apiClient, Supplier, OrderRecord } from '../services/api';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
@@ -12,13 +13,26 @@ interface OverviewViewProps {
 }
 
 export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onNavigateTab }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loading, setLoading] = useState(true);
+
   const [showOrdersPopover, setShowOrdersPopover] = useState(false);
   const [showReliabilityPopover, setShowReliabilityPopover] = useState(false);
   const [showMemoryPopover, setShowMemoryPopover] = useState(false);
+
+  const ordersRef = useRef<HTMLDivElement>(null);
+  const reliabilityRef = useRef<HTMLDivElement>(null);
+  const memoryRef = useRef<HTMLDivElement>(null);
+
+  const [ordersRect, setOrdersRect] = useState<DOMRect | null>(null);
+  const [reliabilityRect, setReliabilityRect] = useState<DOMRect | null>(null);
+  const [memoryRect, setMemoryRect] = useState<DOMRect | null>(null);
+
+  const ordersTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const reliabilityTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const memoryTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     Promise.all([apiClient.getSuppliers(), apiClient.getOrders()])
@@ -41,14 +55,70 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
   const chartData = suppliers.map(s => ({
     name: s.name.split(' ')[0],
     reliability: s.metrics.deliveryReliabilityPercent,
-    quality: s.metrics.qualityRating * 20, // normalized to 100
+    quality: s.metrics.qualityRating * 20,
   }));
+
+  const getScriptFontClass = () => {
+    if (language === 'en') return 'font-script-en text-2xl font-bold';
+    return 'text-xl font-bold';
+  };
+
+  // Orders Popover Handlers
+  const handleOrdersEnter = () => {
+    if (ordersTimeoutRef.current) {
+      clearTimeout(ordersTimeoutRef.current);
+      ordersTimeoutRef.current = null;
+    }
+    if (ordersRef.current) setOrdersRect(ordersRef.current.getBoundingClientRect());
+    setShowOrdersPopover(true);
+  };
+
+  const handleOrdersLeave = () => {
+    if (ordersTimeoutRef.current) clearTimeout(ordersTimeoutRef.current);
+    ordersTimeoutRef.current = setTimeout(() => {
+      setShowOrdersPopover(false);
+    }, 200);
+  };
+
+  // Reliability Popover Handlers
+  const handleReliabilityEnter = () => {
+    if (reliabilityTimeoutRef.current) {
+      clearTimeout(reliabilityTimeoutRef.current);
+      reliabilityTimeoutRef.current = null;
+    }
+    if (reliabilityRef.current) setReliabilityRect(reliabilityRef.current.getBoundingClientRect());
+    setShowReliabilityPopover(true);
+  };
+
+  const handleReliabilityLeave = () => {
+    if (reliabilityTimeoutRef.current) clearTimeout(reliabilityTimeoutRef.current);
+    reliabilityTimeoutRef.current = setTimeout(() => {
+      setShowReliabilityPopover(false);
+    }, 200);
+  };
+
+  // Memory Popover Handlers
+  const handleMemoryEnter = () => {
+    if (memoryTimeoutRef.current) {
+      clearTimeout(memoryTimeoutRef.current);
+      memoryTimeoutRef.current = null;
+    }
+    if (memoryRef.current) setMemoryRect(memoryRef.current.getBoundingClientRect());
+    setShowMemoryPopover(true);
+  };
+
+  const handleMemoryLeave = () => {
+    if (memoryTimeoutRef.current) clearTimeout(memoryTimeoutRef.current);
+    memoryTimeoutRef.current = setTimeout(() => {
+      setShowMemoryPopover(false);
+    }, 200);
+  };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">{t('overviewTitle')}</h2>
+          <h2 className={`text-xl font-bold text-slate-900 ${language === 'en' ? 'font-script-en text-2xl' : ''}`}>{t('overviewTitle')}</h2>
           <p className="text-sm text-slate-500">{t('overviewSubtitle')}</p>
         </div>
         <button
@@ -93,17 +163,22 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
 
         {/* Active Purchase Orders Card */}
         <div
+          ref={ordersRef}
           role="region"
           aria-label="Active Purchase Orders Details"
           tabIndex={0}
-          onMouseEnter={() => setShowOrdersPopover(true)}
-          onMouseLeave={() => setShowOrdersPopover(false)}
-          onFocus={() => setShowOrdersPopover(true)}
-          onBlur={() => setShowOrdersPopover(false)}
-          onClick={() => setShowOrdersPopover(!showOrdersPopover)}
+          onMouseEnter={handleOrdersEnter}
+          onMouseLeave={handleOrdersLeave}
+          onFocus={handleOrdersEnter}
+          onBlur={handleOrdersLeave}
+          onClick={() => {
+            if (ordersRef.current) setOrdersRect(ordersRef.current.getBoundingClientRect());
+            setShowOrdersPopover(!showOrdersPopover);
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
+              if (ordersRef.current) setOrdersRect(ordersRef.current.getBoundingClientRect());
               setShowOrdersPopover(!showOrdersPopover);
             } else if (e.key === 'Escape') {
               setShowOrdersPopover(false);
@@ -123,51 +198,26 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               <span className="text-xs text-slate-500">{t('trackedInSystem')}</span>
             </div>
           </div>
-
-          {showOrdersPopover && (
-            <div
-              onMouseEnter={() => setShowOrdersPopover(true)}
-              onMouseLeave={() => setShowOrdersPopover(false)}
-              className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-[9999] text-left animate-in fade-in zoom-in-95 duration-150"
-            >
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('activeOrders')} ({orders.length})</span>
-                <span className="text-[10px] bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full">Live Feed</span>
-              </div>
-              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                {orders.slice(0, 4).map(ord => (
-                  <div key={ord.orderId} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
-                    <div className="flex items-center justify-between font-semibold text-slate-800">
-                      <span>{ord.orderId} — {ord.supplierName}</span>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                        ord.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-                      }`}>{ord.status}</span>
-                    </div>
-                    <div className="text-slate-500 flex justify-between">
-                      <span>{ord.productName} (Qty: {ord.quantity})</span>
-                      <span className="font-semibold text-slate-700">${ord.totalCostUSD.toFixed(2)}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
-            </div>
-          )}
         </div>
 
         {/* Average Delivery Reliability Card */}
         <div
+          ref={reliabilityRef}
           role="region"
           aria-label="Average Delivery Reliability Breakdown"
           tabIndex={0}
-          onMouseEnter={() => setShowReliabilityPopover(true)}
-          onMouseLeave={() => setShowReliabilityPopover(false)}
-          onFocus={() => setShowReliabilityPopover(true)}
-          onBlur={() => setShowReliabilityPopover(false)}
-          onClick={() => setShowReliabilityPopover(!showReliabilityPopover)}
+          onMouseEnter={handleReliabilityEnter}
+          onMouseLeave={handleReliabilityLeave}
+          onFocus={handleReliabilityEnter}
+          onBlur={handleReliabilityLeave}
+          onClick={() => {
+            if (reliabilityRef.current) setReliabilityRect(reliabilityRef.current.getBoundingClientRect());
+            setShowReliabilityPopover(!showReliabilityPopover);
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
+              if (reliabilityRef.current) setReliabilityRect(reliabilityRef.current.getBoundingClientRect());
               setShowReliabilityPopover(!showReliabilityPopover);
             } else if (e.key === 'Escape') {
               setShowReliabilityPopover(false);
@@ -187,52 +237,26 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               <span className="text-xs text-emerald-600 font-semibold">{t('thisMonthPlus')}</span>
             </div>
           </div>
-
-          {showReliabilityPopover && (
-            <div
-              onMouseEnter={() => setShowReliabilityPopover(true)}
-              onMouseLeave={() => setShowReliabilityPopover(false)}
-              className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-[9999] text-left animate-in fade-in zoom-in-95 duration-150"
-            >
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('avgReliability')} Breakdown</span>
-                <span className="text-[10px] bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">{suppliers.length} Suppliers</span>
-              </div>
-              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                {suppliers.map(sup => (
-                  <div key={sup.supplierId} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1.5">
-                    <div className="flex items-center justify-between font-semibold text-slate-800">
-                      <span>{sup.name}</span>
-                      <span className="text-indigo-700 font-bold">{sup.metrics.deliveryReliabilityPercent}%</span>
-                    </div>
-                    <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-                      <div className="bg-indigo-600 h-1.5 rounded-full" style={{ width: `${sup.metrics.deliveryReliabilityPercent}%` }}></div>
-                    </div>
-                    <div className="text-[11px] text-slate-500 flex justify-between">
-                      <span>Quality: {sup.metrics.qualityRating} / 5.0</span>
-                      <span>Lead time: {sup.metrics.deliverySpeedDays}d</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
-            </div>
-          )}
         </div>
 
         {/* Memory Banks Card */}
         <div
+          ref={memoryRef}
           role="region"
           aria-label="Memory Banks Information"
           tabIndex={0}
-          onMouseEnter={() => setShowMemoryPopover(true)}
-          onMouseLeave={() => setShowMemoryPopover(false)}
-          onFocus={() => setShowMemoryPopover(true)}
-          onBlur={() => setShowMemoryPopover(false)}
-          onClick={() => setShowMemoryPopover(!showMemoryPopover)}
+          onMouseEnter={handleMemoryEnter}
+          onMouseLeave={handleMemoryLeave}
+          onFocus={handleMemoryEnter}
+          onBlur={handleMemoryLeave}
+          onClick={() => {
+            if (memoryRef.current) setMemoryRect(memoryRef.current.getBoundingClientRect());
+            setShowMemoryPopover(!showMemoryPopover);
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
+              if (memoryRef.current) setMemoryRect(memoryRef.current.getBoundingClientRect());
               setShowMemoryPopover(!showMemoryPopover);
             } else if (e.key === 'Escape') {
               setShowMemoryPopover(false);
@@ -252,36 +276,122 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               <span className="text-xs text-purple-600 font-semibold">{t('activeContexts')}</span>
             </div>
           </div>
-
-          {showMemoryPopover && (
-            <div
-              onMouseEnter={() => setShowMemoryPopover(true)}
-              onMouseLeave={() => setShowMemoryPopover(false)}
-              className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-[9999] text-left animate-in fade-in zoom-in-95 duration-150"
-            >
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('memoryIntelligence')}</span>
-                <span className="text-[10px] bg-purple-50 text-purple-700 font-semibold px-2 py-0.5 rounded-full">Active Sync</span>
-              </div>
-              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
-                  <div className="font-semibold text-slate-800">Supplier Strategy & Preference</div>
-                  <p className="text-slate-600 text-[11px]">Supplier A prioritized for urgent electrical orders due to 98.5% historical reliability.</p>
-                </div>
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
-                  <div className="font-semibold text-slate-800">Cost Optimization Engine</div>
-                  <p className="text-slate-600 text-[11px]">Bulk discounting rules stored for circuit breakers and switches across regional nodes.</p>
-                </div>
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
-                  <div className="font-semibold text-slate-800">Hindsight Feedback Context</div>
-                  <p className="text-slate-600 text-[11px]">Automated vendor evaluation logs integrated with Groq agent reasoning loops.</p>
-                </div>
-              </div>
-              <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
-            </div>
-          )}
         </div>
       </div>
+
+      {/* Portaled Popovers rendered directly to document.body with robust enter/leave handlers */}
+      {showOrdersPopover && ordersRect && ReactDOM.createPortal(
+        <div
+          onMouseEnter={handleOrdersEnter}
+          onMouseLeave={handleOrdersLeave}
+          style={{
+            position: 'fixed',
+            top: ordersRect.bottom + 8 > window.innerHeight - 300 ? ordersRect.top - 280 : ordersRect.bottom + 8,
+            left: Math.max(16, Math.min(ordersRect.left, window.innerWidth - 340)),
+            width: '320px',
+            zIndex: 999999,
+          }}
+          className="bg-white rounded-xl shadow-2xl border border-slate-200 p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
+        >
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('activeOrders')} ({orders.length})</span>
+            <span className="text-[10px] bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full">Live Feed</span>
+          </div>
+          <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+            {orders.slice(0, 4).map(ord => (
+              <div key={ord.orderId} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
+                <div className="flex items-center justify-between font-semibold text-slate-800">
+                  <span>{ord.orderId} — {ord.supplierName}</span>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                    ord.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                  }`}>{ord.status}</span>
+                </div>
+                <div className="text-slate-500 flex justify-between">
+                  <span>{ord.productName} (Qty: {ord.quantity})</span>
+                  <span className="font-semibold text-slate-700">${ord.totalCostUSD.toFixed(2)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+        </div>,
+        document.body
+      )}
+
+      {showReliabilityPopover && reliabilityRect && ReactDOM.createPortal(
+        <div
+          onMouseEnter={handleReliabilityEnter}
+          onMouseLeave={handleReliabilityLeave}
+          style={{
+            position: 'fixed',
+            top: reliabilityRect.bottom + 8 > window.innerHeight - 300 ? reliabilityRect.top - 280 : reliabilityRect.bottom + 8,
+            left: Math.max(16, Math.min(reliabilityRect.left, window.innerWidth - 340)),
+            width: '320px',
+            zIndex: 999999,
+          }}
+          className="bg-white rounded-xl shadow-2xl border border-slate-200 p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
+        >
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('avgReliability')} Breakdown</span>
+            <span className="text-[10px] bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">{suppliers.length} Suppliers</span>
+          </div>
+          <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+            {suppliers.map(sup => (
+              <div key={sup.supplierId} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1.5">
+                <div className="flex items-center justify-between font-semibold text-slate-800">
+                  <span>{sup.name}</span>
+                  <span className="text-indigo-700 font-bold">{sup.metrics.deliveryReliabilityPercent}%</span>
+                </div>
+                <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                  <div className="bg-indigo-600 h-1.5 rounded-full" style={{ width: `${sup.metrics.deliveryReliabilityPercent}%` }}></div>
+                </div>
+                <div className="text-[11px] text-slate-500 flex justify-between">
+                  <span>Quality: {sup.metrics.qualityRating} / 5.0</span>
+                  <span>Lead time: {sup.metrics.deliverySpeedDays}d</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+        </div>,
+        document.body
+      )}
+
+      {showMemoryPopover && memoryRect && ReactDOM.createPortal(
+        <div
+          onMouseEnter={handleMemoryEnter}
+          onMouseLeave={handleMemoryLeave}
+          style={{
+            position: 'fixed',
+            top: memoryRect.bottom + 8 > window.innerHeight - 300 ? memoryRect.top - 280 : memoryRect.bottom + 8,
+            left: Math.max(16, Math.min(memoryRect.left, window.innerWidth - 340)),
+            width: '320px',
+            zIndex: 999999,
+          }}
+          className="bg-white rounded-xl shadow-2xl border border-slate-200 p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
+        >
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('memoryIntelligence')}</span>
+            <span className="text-[10px] bg-purple-50 text-purple-700 font-semibold px-2 py-0.5 rounded-full">Active Sync</span>
+          </div>
+          <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
+              <div className="font-semibold text-slate-800">Supplier Strategy & Preference</div>
+              <p className="text-slate-600 text-[11px]">Supplier A prioritized for urgent electrical orders due to 98.5% historical reliability.</p>
+            </div>
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
+              <div className="font-semibold text-slate-800">Cost Optimization Engine</div>
+              <p className="text-slate-600 text-[11px]">Bulk discounting rules stored for circuit breakers and switches across regional nodes.</p>
+            </div>
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
+              <div className="font-semibold text-slate-800">Hindsight Feedback Context</div>
+              <p className="text-slate-600 text-[11px]">Automated vendor evaluation logs integrated with Groq agent reasoning loops.</p>
+            </div>
+          </div>
+          <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+        </div>,
+        document.body
+      )}
 
       {/* Charts & Quick Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -390,4 +500,3 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
     </div>
   );
 };
-

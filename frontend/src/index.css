@@ -8,6 +8,35 @@
     font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
+  .font-script-en {
+    font-family: 'Dancing Script', cursive, sans-serif;
+    letter-spacing: 0.015em;
+  }
+
+  /* Global application-wide typography transformation for English interface only */
+  body.lang-en header,
+  body.lang-en nav,
+  body.lang-en h1, body.lang-en h2, body.lang-en h3, body.lang-en h4, body.lang-en h5, body.lang-en h6,
+  body.lang-en button,
+  body.lang-en label,
+  body.lang-en input,
+  body.lang-en select,
+  body.lang-en textarea,
+  body.lang-en .card-title,
+  body.lang-en .metric-label,
+  body.lang-en .metric-value,
+  body.lang-en .badge,
+  body.lang-en .nav-link,
+  body.lang-en th,
+  body.lang-en td,
+  body.lang-en .chatbot-bubble,
+  body.lang-en .tooltip,
+  body.lang-en .dropdown-menu,
+  body.lang-en p,
+  body.lang-en span {
+    font-family: 'Dancing Script', cursive, sans-serif;
+  }
+
   /* Prevent unwanted blinking text cursor on all non-editable elements */
   *:not(input):not(textarea):not([contenteditable="true"]) {
     caret-color: transparent;

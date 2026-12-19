@@ -68,6 +68,11 @@ export const TopNav: React.FC<TopNavProps> = ({
     return str.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
   };
 
+  const getScriptFontClass = () => {
+    if (language === 'en') return 'font-script-en text-2xl font-bold';
+    return 'text-xl font-bold';
+  };
+
   const navItems: { id: NavTab; labelKey: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'overview', labelKey: 'overview', icon: LayoutDashboard },
     { id: 'agent', labelKey: 'aiAgent', icon: VendorLensAIIcon },
@@ -85,7 +90,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           <div className="w-8 h-8 rounded-lg bg-black text-white flex items-center justify-center shadow-xs">
             <ShieldCheck className="w-4 h-4" />
           </div>
-          <span className="font-bold text-[#111111] text-lg tracking-tight">VendorLens</span>
+          <span className={`${getScriptFontClass()} font-bold text-[#111111] tracking-tight`}>VendorLens</span>
         </div>
 
         {/* Center: Main Navigation Items (Desktop) */}

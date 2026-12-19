@@ -22,14 +22,21 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     apiClient.getProfile()
       .then(res => {
         if (res.profile && (res.profile as any).settings?.language) {
-          setLanguageState((res.profile as any).settings.language as Language);
+          const loadedLang = (res.profile as any).settings.language as Language;
+          setLanguageState(loadedLang);
+          document.body.className = `bg-slate-100 text-slate-800 antialiased lang-${loadedLang}`;
         }
       })
       .catch(() => {});
   }, []);
 
+  useEffect(() => {
+    document.body.className = `bg-slate-100 text-slate-800 antialiased lang-${language}`;
+  }, [language]);
+
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
+    document.body.className = `bg-slate-100 text-slate-800 antialiased lang-${lang}`;
     apiClient.updateProfile({
       settings: {
         autoRestockAlerts: true,
