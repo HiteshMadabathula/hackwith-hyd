@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Lock, Mail, Eye, EyeOff, ArrowRight, AlertCircle, Copy, Check } from 'lucide-react';
+import { ShieldCheck, Lock, Mail, Eye, EyeOff, ArrowRight, AlertCircle, Copy, Check, Globe } from 'lucide-react';
 import { ProcurementNetworkBackground } from '../components/ProcurementNetworkBackground';
+import { useLanguage } from '../i18n/LanguageContext';
+import { Language } from '../i18n/translations';
 
 interface LoginViewProps {
   onLoginSuccess: (email: string, name: string) => void;
 }
 
 export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
+  const { language, setLanguage, t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -53,6 +56,20 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
       {/* Animated Procurement Intelligence Ecosystem Background */}
       <ProcurementNetworkBackground />
 
+      {/* Top right language selector on login */}
+      <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium text-gray-700 shadow-sm">
+        <Globe className="w-3.5 h-3.5 text-gray-500" />
+        <select
+          value={language}
+          onChange={(e) => setLanguage(e.target.value as Language)}
+          className="bg-transparent border-none text-xs font-semibold text-[#111111] focus:outline-none cursor-pointer"
+        >
+          <option value="en">English</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+      </div>
+
       {/* Login Card */}
       <div className="max-w-md w-full bg-white border border-gray-200 rounded-2xl p-8 shadow-2xl shadow-black/5 relative z-10 space-y-6">
         <div className="text-center space-y-2">
@@ -60,7 +77,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
             <ShieldCheck className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-bold text-black tracking-tight">VendorLens</h1>
-          <p className="text-xs text-gray-500 font-medium">AI-Powered Procurement Intelligence Platform</p>
+          <p className="text-xs text-gray-500 font-medium">{t('loginPlatform')}</p>
         </div>
 
         {error && (
@@ -72,7 +89,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address</label>
+            <label className="block text-xs font-semibold text-gray-700 mb-1">{t('emailAddress')}</label>
             <div className="relative">
               <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -87,7 +104,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Password</label>
+            <label className="block text-xs font-semibold text-gray-700 mb-1">{t('password')}</label>
             <div className="relative">
               <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -114,7 +131,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
             disabled={loading}
             className="w-full py-3 bg-black hover:bg-neutral-800 text-white rounded-lg font-medium text-sm flex items-center justify-center gap-2 shadow-sm transition-all disabled:opacity-50 mt-2 cursor-pointer"
           >
-            <span>{loading ? 'Authenticating...' : 'Sign In to VendorLens'}</span>
+            <span>{loading ? t('authenticating') : t('signIn')}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
@@ -122,20 +139,20 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
         {/* Demo Access Details Section */}
         <div className="pt-5 border-t border-gray-100 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Demo Access</span>
+            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('demoAccess')}</span>
             <button
               type="button"
               onClick={handleFillDemo}
               className="text-xs font-medium text-black underline hover:text-neutral-700 transition-colors cursor-pointer"
             >
-              Quick fill demo
+              {t('quickFillDemo')}
             </button>
           </div>
 
           <div className="bg-gray-50 rounded-lg p-3 border border-gray-200/80 space-y-2 text-xs">
             <div className="flex items-center justify-between text-gray-700">
               <span className="truncate pr-2">
-                <strong className="text-black">Email:</strong> hitesh.ram@vendorlens.ai
+                <strong className="text-black">{t('emailAddress')}:</strong> hitesh.ram@vendorlens.ai
               </span>
               <button
                 type="button"
@@ -144,13 +161,13 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                 title="Copy demo email"
               >
                 {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                {copiedEmail && <span className="text-[10px] text-emerald-600 font-medium">Copied</span>}
+                {copiedEmail && <span className="text-[10px] text-emerald-600 font-medium">{t('copied')}</span>}
               </button>
             </div>
 
             <div className="flex items-center justify-between text-gray-700">
               <span className="truncate pr-2">
-                <strong className="text-black">Password:</strong> Password123!
+                <strong className="text-black">{t('password')}:</strong> Password123!
               </span>
               <button
                 type="button"
@@ -159,7 +176,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                 title="Copy demo password"
               >
                 {copiedPassword ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                {copiedPassword && <span className="text-[10px] text-emerald-600 font-medium">Copied</span>}
+                {copiedPassword && <span className="text-[10px] text-emerald-600 font-medium">{t('copied')}</span>}
               </button>
             </div>
           </div>
@@ -168,3 +185,4 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
     </div>
   );
 };
+

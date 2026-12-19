@@ -50,14 +50,14 @@ export const TopNav: React.FC<TopNavProps> = ({
   }, []);
 
   const handleReset = async () => {
-    if (!confirm('Reset VendorLens backend data and Hindsight memories to default demo state?')) return;
+    if (!confirm(t('resetDemoPrompt'))) return;
     try {
       setResetting(true);
       await apiClient.resetState();
       onResetState();
-      window.alert('System successfully reset to demo state.');
+      window.alert(t('resetSuccess'));
     } catch (err) {
-      window.alert('Failed to reset system.');
+      window.alert(t('resetFailed'));
     } finally {
       setResetting(false);
     }
@@ -111,7 +111,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
         {/* Right side label on Navbar 1 */}
         <div className="hidden md:flex items-center gap-2 text-xs text-gray-400 font-medium">
-          <span>Enterprise AI Procurement</span>
+          <span>{t('enterpriseAI')}</span>
         </div>
       </header>
 
@@ -142,7 +142,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
           {/* Desktop Left side breadcrumb/status on Navbar 2 */}
           <div className="hidden md:flex items-center gap-3 text-xs text-gray-500 font-medium shrink-0">
-            <span>Workspace: <strong className="text-[#111111]">Primary Procurement Hub</strong></span>
+            <span>{t('workspace')}: <strong className="text-[#111111]">{t('workspacePrimary')}</strong></span>
           </div>
 
           {/* Right side controls: Language, Restock with AI, Backend Status, Reset Demo, Profile */}
@@ -173,9 +173,9 @@ export const TopNav: React.FC<TopNavProps> = ({
             {/* Backend Status */}
             <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-gray-50 rounded-lg border border-gray-200 text-xs font-medium">
               <Server className="w-3.5 h-3.5 text-gray-500" />
-              <span className="text-gray-600">Backend:</span>
+              <span className="text-gray-600">{t('backend')}:</span>
               {backendConnected === null ? (
-                <span className="text-amber-600 font-semibold">Checking...</span>
+                <span className="text-amber-600 font-semibold">{t('checking')}</span>
               ) : backendConnected ? (
                 <span className="text-emerald-600 flex items-center gap-1 font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5" /> {t('backendConnected')}

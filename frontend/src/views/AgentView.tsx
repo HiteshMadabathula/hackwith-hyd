@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Send, Bot, User, Sparkles, Terminal, ChevronDown, ChevronUp, Loader2, AlertCircle } from 'lucide-react';
 import { apiClient, ChatMessage } from '../services/api';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface AgentViewProps {
   initialQuery?: string;
@@ -11,10 +12,11 @@ interface MessageWithTrace extends ChatMessage {
 }
 
 export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
+  const { t } = useLanguage();
   const [messages, setMessages] = useState<MessageWithTrace[]>([
     {
       role: 'assistant',
-      content: 'Hello! I am **VendorLens**, your AI procurement intelligence assistant. I analyze supplier pricing, stock availability, quality metrics, and past Hindsight memories to recommend the best supplier for your needs.\n\nHow can I help you procure today?',
+      content: t('agentInitialGreeting'),
     },
   ]);
   const [input, setInput] = useState('');
@@ -24,9 +26,9 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const suggestedPrompts = [
-    'Which supplier should I choose for 100 electrical switches? I need them urgently.',
-    'Compare circuit breakers across all suppliers and recommend the best value.',
-    'Record a new purchase experience: Supplier B delivered 100 electrical switches late by 4 days.',
+    t('promptQ1'),
+    t('promptQ2'),
+    t('promptQ3'),
   ];
 
   useEffect(() => {
@@ -78,20 +80,20 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
             <Bot className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="font-bold text-slate-900 text-base">AI Procurement Agent</h2>
-            <p className="text-xs text-slate-500">Powered by Groq LLM & Hindsight Memory Engine</p>
+            <h2 className="font-bold text-slate-900 text-base">{t('aiAssistantTitle')}</h2>
+            <p className="text-xs text-slate-500">{t('aiAssistantSubtitle')}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
-            <Sparkles className="w-3.5 h-3.5" /> Agent Active
+            <Sparkles className="w-3.5 h-3.5" /> {t('agentActive')}
           </span>
         </div>
       </div>
 
       {/* Suggested Prompt Chips */}
       <div className="px-6 py-3 bg-slate-50/70 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
-        <span className="text-xs font-medium text-slate-500 shrink-0">Try asking:</span>
+        <span className="text-xs font-medium text-slate-500 shrink-0">{t('tryAsking')}</span>
         {suggestedPrompts.map((prompt, idx) => (
           <button
             key={idx}
@@ -132,7 +134,7 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
                     className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
                   >
                     <Terminal className="w-3.5 h-3.5" />
-                    <span>View Tool Execution Trace ({msg.toolCallsTrace.length} calls)</span>
+                    <span>{t('viewToolExecutionTrace')} ({msg.toolCallsTrace.length} calls)</span>
                     {openTraceIndex === index ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </button>
 
@@ -164,7 +166,7 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-sm text-slate-600 flex items-center gap-3 shadow-xs">
               <Loader2 className="w-4 h-4 text-emerald-600 animate-spin" />
-              <span>Analyzing procurement data, checking inventory & querying Hindsight memories...</span>
+              <span>{t('loadingAgent')}</span>
             </div>
           </div>
         )}
@@ -192,16 +194,16 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about suppliers, prices, delivery urgency, or record a new purchase experience..."
+            placeholder={t('chatPlaceholder')}
             disabled={loading}
             className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-medium flex items-center gap-2 shadow-sm transition-colors"
+            className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-medium flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
           >
-            <span>Send</span>
+            <span>{t('send')}</span>
             <Send className="w-4 h-4" />
           </button>
         </form>
@@ -209,3 +211,4 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
     </div>
   );
 };
+

@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Brain, ShieldCheck, Server, Sparkles, CheckCircle2, History, Database, Cpu } from 'lucide-react';
 import { apiClient, OrderRecord, Supplier } from '../services/api';
 import { LoadingScreen } from '../components/LoadingScreen';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export const MemoryView: React.FC = () => {
+  const { t } = useLanguage();
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [loading, setLoading] = useState(true);
@@ -19,19 +21,19 @@ export const MemoryView: React.FC = () => {
   }, []);
 
   if (loading) {
-    return <LoadingScreen message="Loading Hindsight Long-Term Memory Intelligence..." />;
+    return <LoadingScreen message={t('loadingMemory')} />;
   }
 
   return (
     <div className="space-y-6">
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Hindsight Memory Intelligence</h2>
-          <p className="text-sm text-slate-500">Contextual long-term agent memory engine capturing supplier experiences, observations, and lessons.</p>
+          <h2 className="text-xl font-bold text-slate-900">{t('memoryTitle')}</h2>
+          <p className="text-sm text-slate-500">{t('memorySubtitle')}</p>
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-700 rounded-lg border border-indigo-200 text-xs font-semibold">
-            <Brain className="w-4 h-4 text-indigo-600" /> Bank ID: vendorlens-procurement
+            <Brain className="w-4 h-4 text-indigo-600" /> {t('bankId')}
           </span>
         </div>
       </div>
@@ -41,18 +43,18 @@ export const MemoryView: React.FC = () => {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Server className="w-5 h-5 text-emerald-400" />
-            <h3 className="font-bold text-base">Hindsight Memory Connection Status</h3>
+            <h3 className="font-bold text-base">{t('hindsightConnectionStatus')}</h3>
           </div>
           <p className="text-slate-300 text-xs max-w-2xl leading-relaxed">
-            VendorLens integrates with Hindsight for core learning operations (<code className="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-300">retain</code>, <code className="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-300">recall</code>, <code className="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-300">reflect</code>). When API credentials are unconfigured, the system automatically runs on a resilient <strong>Local Resilient In-Memory Fallback Mode</strong>.
+            {t('hindsightDesc')}
           </p>
         </div>
         <div className="bg-slate-800/80 border border-slate-700 p-3 rounded-lg text-xs font-medium space-y-1 shrink-0">
           <div className="flex items-center gap-2 text-emerald-400">
             <CheckCircle2 className="w-4 h-4" />
-            <span>Active Store: Resilient Fallback / Cloud REST</span>
+            <span>{t('activeStoreFallback')}</span>
           </div>
-          <div className="text-slate-400">Vectorize Hindsight Engine v1.0</div>
+          <div className="text-slate-400">{t('vectorizeEngine')}</div>
         </div>
       </div>
 
@@ -61,9 +63,9 @@ export const MemoryView: React.FC = () => {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900">Active Supplier Memories & Retained Observations</h3>
+              <h3 className="text-base font-bold text-slate-900">{t('activeMemories')}</h3>
               <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">
-                {orders.length} Contextual Memories
+                {orders.length} {t('contextualMemories')}
               </span>
             </div>
             <div className="divide-y divide-slate-200">
@@ -105,25 +107,25 @@ export const MemoryView: React.FC = () => {
                 <Cpu className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-bold text-slate-900 text-sm">How Memory Drives AI Decisions</h3>
-                <p className="text-xs text-slate-500">Retrieval-augmented intelligence</p>
+                <h3 className="font-bold text-slate-900 text-sm">{t('howMemoryDrives')}</h3>
+                <p className="text-xs text-slate-500">{t('retrievalAugmented')}</p>
               </div>
             </div>
 
             <div className="space-y-3 text-xs text-slate-600 leading-relaxed">
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200/60 space-y-1">
-                <span className="font-bold text-slate-800 block">1. Dynamic Recall</span>
-                <p>When a user asks for a recommendation, the agent queries Hindsight for past delivery delays or defects associated with candidate suppliers.</p>
+                <span className="font-bold text-slate-800 block">{t('dynamicRecallTitle')}</span>
+                <p>{t('dynamicRecallDesc')}</p>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200/60 space-y-1">
-                <span className="font-bold text-slate-800 block">2. Risk Mitigation Trade-offs</span>
-                <p>If the cheapest supplier has a recorded history of delayed deliveries in Hindsight, the agent explicitly overrides price to recommend a reliable vendor when urgency is specified.</p>
+                <span className="font-bold text-slate-800 block">{t('riskMitigationTitle')}</span>
+                <p>{t('riskMitigationDesc')}</p>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200/60 space-y-1">
-                <span className="font-bold text-slate-800 block">3. Continuous Adaptation</span>
-                <p>Newly recorded purchase experiences are retained instantly, ensuring future queries instantly adapt to recent supplier performance shifts.</p>
+                <span className="font-bold text-slate-800 block">{t('continuousAdaptationTitle')}</span>
+                <p>{t('continuousAdaptationDesc')}</p>
               </div>
             </div>
           </div>
@@ -132,3 +134,4 @@ export const MemoryView: React.FC = () => {
     </div>
   );
 };
+

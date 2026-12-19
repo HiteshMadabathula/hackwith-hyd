@@ -31,7 +31,7 @@ export const SuppliersView: React.FC = () => {
   }, []);
 
   if (loading) {
-    return <LoadingScreen message="Loading Supplier Catalog & Reliability Ratings..." />;
+    return <LoadingScreen message={t('loadingCatalog')} />;
   }
 
   if (selectedSupplier) {
@@ -98,7 +98,7 @@ export const SuppliersView: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-xs text-slate-500 flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-slate-400" /> Industrial Hub, Sector 4 • ID: {supplier.supplierId}
+                      <MapPin className="w-3.5 h-3.5 text-slate-400" /> {t('industrialHub')} • ID: {supplier.supplierId}
                     </p>
                   </div>
                 </div>

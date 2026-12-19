@@ -83,7 +83,7 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-900">{t('restockModalTitle')}</h3>
-              <p className="text-xs text-slate-500">AI-assisted procurement workflow with owner review and confirmation.</p>
+              <p className="text-xs text-slate-500">{t('restockModalSub')}</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 rounded-lg">
@@ -168,7 +168,7 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
                   className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-xs disabled:opacity-50 transition-colors"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>{analyzing ? 'Analyzing with Groq & Hindsight...' : t('analyzeWithAI')}</span>
+                  <span>{analyzing ? t('analyzingGroqHindsight') : t('analyzeWithAI')}</span>
                 </button>
               </div>
 
@@ -194,7 +194,7 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
                 disabled={submitting || !currentProduct}
                 className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm flex items-center gap-2 disabled:opacity-50 transition-colors"
               >
-                <span>{submitting ? 'Creating PO...' : t('confirmAndCreatePO')}</span>
+                <span>{submitting ? t('creatingPO') : t('confirmAndCreatePO')}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

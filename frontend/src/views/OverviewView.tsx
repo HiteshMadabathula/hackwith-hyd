@@ -4,6 +4,7 @@ import { apiClient, Supplier, OrderRecord } from '../services/api';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { NavTab } from '../components/Sidebar';
 import { LoadingScreen } from '../components/LoadingScreen';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface OverviewViewProps {
   onNavigateAgent: (query?: string) => void;
@@ -11,6 +12,7 @@ interface OverviewViewProps {
 }
 
 export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onNavigateTab }) => {
+  const { t } = useLanguage();
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +28,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
   }, []);
 
   if (loading) {
-    return <LoadingScreen message="Loading Procurement Overview & Supplier Metrics..." />;
+    return <LoadingScreen message={t('loadingOverview')} />;
   }
 
   const avgReliability = suppliers.length > 0
@@ -43,15 +45,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Procurement Overview</h2>
-          <p className="text-sm text-slate-500">Real-time supplier metrics, reliability tracking, and AI intelligence.</p>
+          <h2 className="text-xl font-bold text-slate-900">{t('overviewTitle')}</h2>
+          <p className="text-sm text-slate-500">{t('overviewSubtitle')}</p>
         </div>
         <button
           onClick={() => onNavigateAgent('Which supplier should I choose for 100 electrical switches? I need them urgently.')}
           className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm rounded-lg shadow-sm transition-colors cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
-          <span>Ask AI Procurement Agent</span>
+          <span>{t('askAIAgent')}</span>
         </button>
       </div>
 
@@ -69,10 +71,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
             }
           }}
           className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:border-black hover:shadow-md transition-all group"
-          title="Click to view all suppliers"
+          title={t('clickToViewSuppliers')}
         >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500 group-hover:text-black transition-colors">Total Suppliers</span>
+            <span className="text-sm font-medium text-slate-500 group-hover:text-black transition-colors">{t('totalSuppliers')}</span>
             <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-black group-hover:text-white transition-colors">
               <Building2 className="w-5 h-5" />
             </div>
@@ -80,7 +82,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
           <div className="mt-3 flex items-baseline justify-between">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-bold text-slate-900">{suppliers.length}</span>
-              <span className="text-xs text-emerald-600 font-semibold">Active Catalog</span>
+              <span className="text-xs text-emerald-600 font-semibold">{t('activeCatalog')}</span>
             </div>
             <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-black transition-colors" />
           </div>
@@ -88,40 +90,40 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
 
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">Purchase Orders</span>
+            <span className="text-sm font-medium text-slate-500">{t('activeOrders')}</span>
             <div className="p-2 rounded-lg bg-blue-50 text-blue-600">
               <ShoppingCart className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-slate-900">{orders.length}</span>
-            <span className="text-xs text-slate-500">Tracked in system</span>
+            <span className="text-xs text-slate-500">{t('trackedInSystem')}</span>
           </div>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">Avg Reliability</span>
+            <span className="text-sm font-medium text-slate-500">{t('avgReliability')}</span>
             <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600">
               <Award className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-slate-900">{avgReliability}%</span>
-            <span className="text-xs text-emerald-600 font-semibold">+2.1% this month</span>
+            <span className="text-xs text-emerald-600 font-semibold">{t('thisMonthPlus')}</span>
           </div>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">Hindsight Memories</span>
+            <span className="text-sm font-medium text-slate-500">{t('memoryBanks')}</span>
             <div className="p-2 rounded-lg bg-purple-50 text-purple-600">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-slate-900">3+</span>
-            <span className="text-xs text-purple-600 font-semibold">Active Contexts</span>
+            <span className="text-xs text-purple-600 font-semibold">{t('activeContexts')}</span>
           </div>
         </div>
       </div>
@@ -129,7 +131,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
       {/* Charts & Quick Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-          <h3 className="text-base font-bold text-slate-900 mb-4">Supplier Reliability & Quality Comparison</h3>
+          <h3 className="text-base font-bold text-slate-900 mb-4">{t('reliabilityQualityComparison')}</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
@@ -137,8 +139,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
                 <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
                 <YAxis stroke="#64748b" fontSize={12} domain={[0, 100]} />
                 <Tooltip />
-                <Bar dataKey="reliability" name="Reliability %" fill="#059669" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="quality" name="Quality Score (x20)" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="reliability" name={t('reliabilityPercent')} fill="#059669" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="quality" name={t('qualityScoreX20')} fill="#3b82f6" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -146,8 +148,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
 
         <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <div>
-            <h3 className="text-base font-bold text-slate-900 mb-2">Recommended Scenarios</h3>
-            <p className="text-xs text-slate-500 mb-4">Select an AI procurement prompt to evaluate supplier trade-offs instantly.</p>
+            <h3 className="text-base font-bold text-slate-900 mb-2">{t('recommendedScenarios')}</h3>
+            <p className="text-xs text-slate-500 mb-4">{t('recommendedScenariosDesc')}</p>
 
             <div className="space-y-3">
               <button
@@ -155,10 +157,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
                 className="w-full text-left p-3 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all text-xs group cursor-pointer"
               >
                 <div className="font-semibold text-slate-800 group-hover:text-emerald-700 flex items-center justify-between">
-                  <span>Urgent 100 Switches Procurement</span>
+                  <span>{t('urgentSwitchesScenario')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
                 </div>
-                <p className="text-slate-500 mt-1">Compares price vs delivery delay history.</p>
+                <p className="text-slate-500 mt-1">{t('urgentSwitchesDesc')}</p>
               </button>
 
               <button
@@ -166,10 +168,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
                 className="w-full text-left p-3 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all text-xs group cursor-pointer"
               >
                 <div className="font-semibold text-slate-800 group-hover:text-emerald-700 flex items-center justify-between">
-                  <span>Circuit Breaker Value Analysis</span>
+                  <span>{t('circuitBreakerScenario')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
                 </div>
-                <p className="text-slate-500 mt-1">Evaluates wholesale pricing and defect records.</p>
+                <p className="text-slate-500 mt-1">{t('circuitBreakerDesc')}</p>
               </button>
             </div>
           </div>
@@ -177,7 +179,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
           <div className="mt-6 pt-4 border-t border-slate-100">
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>Hindsight memory active & syncing</span>
+              <span>{t('memoryActiveSyncing')}</span>
             </div>
           </div>
         </div>
@@ -186,22 +188,22 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
       {/* Recent Orders Table */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="text-base font-bold text-slate-900">Recent Procurement Activity & History</h3>
+          <h3 className="text-base font-bold text-slate-900">{t('recentActivityHistory')}</h3>
           <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">
-            {orders.length} Orders Logged
+            {orders.length} {t('ordersLogged')}
           </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-xs">
-                <th className="px-6 py-3">Order ID</th>
-                <th className="px-6 py-3">Supplier</th>
-                <th className="px-6 py-3">Product</th>
-                <th className="px-6 py-3">Quantity</th>
-                <th className="px-6 py-3">Total Cost</th>
-                <th className="px-6 py-3">Status</th>
-                <th className="px-6 py-3">Notes</th>
+                <th className="px-6 py-3">{t('orderId')}</th>
+                <th className="px-6 py-3">{t('supplier')}</th>
+                <th className="px-6 py-3">{t('product')}</th>
+                <th className="px-6 py-3">{t('quantity')}</th>
+                <th className="px-6 py-3">{t('totalCost')}</th>
+                <th className="px-6 py-3">{t('status')}</th>
+                <th className="px-6 py-3">{t('notes')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 text-slate-700">
@@ -233,3 +235,4 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
     </div>
   );
 };
+

@@ -41,9 +41,9 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
       await apiClient.updateStock(supplier.supplierId, productId, val);
       setEditingStockProductId(null);
       onStockUpdated();
-      window.alert('Stock quantity successfully updated.');
+      window.alert(t('stockUpdatedSuccess'));
     } catch (err) {
-      window.alert('Failed to update stock quantity.');
+      window.alert(t('stockUpdateFailed'));
     }
   };
 
@@ -102,7 +102,7 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
             <p className="text-xs text-slate-500">{supplier.description}</p>
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 pt-1">
               <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-slate-400" /> Industrial Sector 4 Hub (ID: {supplier.supplierId})
+                <MapPin className="w-3.5 h-3.5 text-slate-400" /> {t('industrialHub')} (ID: {supplier.supplierId})
               </span>
               <span className="flex items-center gap-1">
                 <Mail className="w-3.5 h-3.5 text-slate-400" /> {supplier.contactEmail}
@@ -136,9 +136,9 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-emerald-600" /> Products & Manual Stock Management
+                <Building2 className="w-4 h-4 text-emerald-600" /> {t('productsAndStock')}
               </h2>
-              <span className="text-xs text-slate-500">Shop owners can edit stock quantities anytime</span>
+              <span className="text-xs text-slate-500">{t('shopOwnersEditNote')}</span>
             </div>
 
             <div className="space-y-3">
@@ -150,7 +150,7 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
                   <div key={prod.productId} className="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl border border-slate-200/60">
                     <div>
                       <h4 className="font-bold text-slate-800 text-sm">{prod.name}</h4>
-                      <p className="text-xs text-slate-500">Category: {prod.category} • Price: <strong className="text-emerald-700">${prod.priceUSD.toFixed(2)}</strong> / {prod.unit}</p>
+                      <p className="text-xs text-slate-500">{t('category')}: {prod.category} • {t('price')}: <strong className="text-emerald-700">${prod.priceUSD.toFixed(2)}</strong> / {prod.unit}</p>
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -174,7 +174,7 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
                           onClick={() => handleUpdateStock(prod.productId)}
                           className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium flex items-center gap-1 shadow-xs cursor-pointer"
                         >
-                          <Save className="w-3.5 h-3.5" /> Save
+                          <Save className="w-3.5 h-3.5" /> {t('save')}
                         </button>
                       ) : (
                         <button
@@ -221,7 +221,7 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
               <ShoppingCart className="w-4 h-4 text-slate-600" /> {t('purchaseHistoryReviews')} ({supplierOrders.length})
             </h2>
             {supplierOrders.length === 0 ? (
-              <p className="text-xs text-slate-400">No purchase history recorded for this supplier.</p>
+              <p className="text-xs text-slate-400">{t('noPurchaseHistory')}</p>
             ) : (
               <div className="space-y-3">
                 {supplierOrders.map(ord => (
@@ -255,7 +255,7 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
             <div className="h-40 bg-slate-900 rounded-xl flex flex-col items-center justify-center p-4 text-center text-white relative overflow-hidden">
               <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:16px_16px]"></div>
               <MapPin className="w-8 h-8 text-emerald-400 animate-bounce mb-2" />
-              <p className="font-bold text-sm">Industrial Hub Sector 4</p>
+              <p className="font-bold text-sm">{t('industrialHub')}</p>
               <p className="text-[11px] text-slate-300 mt-1">{t('demoLocationNote')}</p>
             </div>
           </div>
@@ -296,7 +296,7 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
                 <Sparkles className="w-4 h-4 text-indigo-600" /> {t('aiSupplierAnalysis')}
               </h2>
             </div>
-            <p className="text-xs text-slate-500">Run an instant AI analysis using structured metrics and Hindsight memory.</p>
+            <p className="text-xs text-slate-500">{t('runAiAnalysisPrompt')}</p>
 
             <button
               onClick={handleRunAiAnalysis}
@@ -304,7 +304,7 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
               className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
-              <span>{analyzing ? 'Analyzing Supplier...' : t('analyzeWithAI')}</span>
+              <span>{analyzing ? t('analyzingSupplier') : t('analyzeWithAI')}</span>
             </button>
 
             {aiAnalysisResult && (
