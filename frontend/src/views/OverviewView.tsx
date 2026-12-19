@@ -105,10 +105,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               setShowOrdersPopover(!showOrdersPopover);
+            } else if (e.key === 'Escape') {
+              setShowOrdersPopover(false);
             }
           }}
           className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-          title="Hover or click for active order details"
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('activeOrders')}</span>
@@ -121,11 +122,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               <span className="text-2xl font-bold text-slate-900">{orders.length}</span>
               <span className="text-xs text-slate-500">{t('trackedInSystem')}</span>
             </div>
-            <span className="text-[11px] text-blue-600 font-semibold group-hover:underline">Details</span>
           </div>
 
           {showOrdersPopover && (
-            <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+            <div
+              onMouseEnter={() => setShowOrdersPopover(true)}
+              onMouseLeave={() => setShowOrdersPopover(false)}
+              className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-[9999] text-left animate-in fade-in zoom-in-95 duration-150"
+            >
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                 <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('activeOrders')} ({orders.length})</span>
                 <span className="text-[10px] bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full">Live Feed</span>
@@ -165,10 +169,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               setShowReliabilityPopover(!showReliabilityPopover);
+            } else if (e.key === 'Escape') {
+              setShowReliabilityPopover(false);
             }
           }}
           className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-          title="Hover or click for delivery reliability insights"
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('avgReliability')}</span>
@@ -181,11 +186,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               <span className="text-2xl font-bold text-slate-900">{avgReliability}%</span>
               <span className="text-xs text-emerald-600 font-semibold">{t('thisMonthPlus')}</span>
             </div>
-            <span className="text-[11px] text-indigo-600 font-semibold group-hover:underline">Insights</span>
           </div>
 
           {showReliabilityPopover && (
-            <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+            <div
+              onMouseEnter={() => setShowReliabilityPopover(true)}
+              onMouseLeave={() => setShowReliabilityPopover(false)}
+              className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-[9999] text-left animate-in fade-in zoom-in-95 duration-150"
+            >
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                 <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('avgReliability')} Breakdown</span>
                 <span className="text-[10px] bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">{suppliers.length} Suppliers</span>
@@ -226,10 +234,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               setShowMemoryPopover(!showMemoryPopover);
+            } else if (e.key === 'Escape') {
+              setShowMemoryPopover(false);
             }
           }}
           className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
-          title="Hover or click for memory bank details"
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('memoryBanks')}</span>
@@ -242,11 +251,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               <span className="text-2xl font-bold text-slate-900">3+</span>
               <span className="text-xs text-purple-600 font-semibold">{t('activeContexts')}</span>
             </div>
-            <span className="text-[11px] text-purple-600 font-semibold group-hover:underline">Contexts</span>
           </div>
 
           {showMemoryPopover && (
-            <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+            <div
+              onMouseEnter={() => setShowMemoryPopover(true)}
+              onMouseLeave={() => setShowMemoryPopover(false)}
+              className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-[9999] text-left animate-in fade-in zoom-in-95 duration-150"
+            >
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                 <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('memoryIntelligence')}</span>
                 <span className="text-[10px] bg-purple-50 text-purple-700 font-semibold px-2 py-0.5 rounded-full">Active Sync</span>
