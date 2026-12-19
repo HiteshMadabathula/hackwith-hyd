@@ -28,7 +28,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => 
         </div>
         <div>
           <h1 className="font-bold text-white text-lg tracking-tight">VendorLens</h1>
-          <p className="text-xs text-slate-400">AI Procurement Intelligence</p>
+          <p className="text-xs text-slate-400">{t('aiProcurementIntelligence')}</p>
         </div>
       </div>
 
@@ -56,10 +56,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => 
       <div className="p-4 border-t border-slate-800">
         <div className="bg-slate-800/70 rounded-lg p-3 text-xs space-y-1.5 border border-slate-700/50">
           <div className="flex items-center justify-between font-medium text-slate-200">
-            <span>Hackathon MVP</span>
+            <span>{t('hackathonMVP')}</span>
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           </div>
-          <p className="text-slate-400">Groq LLM + Hindsight Memory</p>
+          <p className="text-slate-400">{t('groqHindsightNote')}</p>
         </div>
       </div>
     </aside>

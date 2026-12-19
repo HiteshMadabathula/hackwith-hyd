@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sparkles, Bot, CheckCircle2, ShieldCheck, ArrowRight, Package } from 'lucide-react';
+import { X, Sparkles, CheckCircle2, ShieldCheck, ArrowRight, Package } from 'lucide-react';
+import { VendorLensAIIcon } from './VendorLensAIIcon';
 import { apiClient, Supplier, Product } from '../services/api';
 import { useLanguage } from '../i18n/LanguageContext';
+import { CustomDropdown, DropdownOption } from './CustomDropdown';
 
 interface RestockModalProps {
   onClose: () => void;
@@ -24,9 +26,10 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
       .then(res => {
         setSuppliers(res.suppliers);
         if (res.suppliers.length > 0) {
-          setSelectedSupplierId(res.suppliers[1].supplierId); // Default Supplier B
-          if (res.suppliers[1].products.length > 0) {
-            setSelectedProductId(res.suppliers[1].products[0].productId);
+          setSelectedSupplierId(res.suppliers[1]?.supplierId || res.suppliers[0].supplierId); // Default Supplier B
+          const defSup = res.suppliers[1] || res.suppliers[0];
+          if (defSup && defSup.products.length > 0) {
+            setSelectedProductId(defSup.products[0].productId);
           }
         }
       })
@@ -36,6 +39,19 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
   const currentSupplier = suppliers.find(s => s.supplierId === selectedSupplierId);
   const currentProduct = currentSupplier?.products.find(p => p.productId === selectedProductId) || currentSupplier?.products[0];
   const estimatedCost = currentProduct ? currentProduct.priceUSD * quantity : 0;
+
+  const supplierOptions: DropdownOption[] = suppliers.map(s => ({
+    value: s.supplierId,
+    label: s.name,
+    subLabel: `ID: ${s.supplierId}`,
+    badge: `${s.metrics.deliveryReliabilityPercent}% Reliable`
+  }));
+
+  const productOptions: DropdownOption[] = currentSupplier ? currentSupplier.products.map(p => ({
+    value: p.productId,
+    label: p.name,
+    subLabel: `$${p.priceUSD.toFixed(2)} / ${p.unit} • Stock: ${p.stockAvailable}`
+  })) : [];
 
   const handleRunAIAnalysis = async () => {
     if (!currentProduct) return;
@@ -74,19 +90,19 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-2xl max-w-2xl w-full p-6 border border-slate-200 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+    <div className="fixed inset-0 bg-[#49372C]/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+      <div className="bg-white rounded-2xl max-w-2xl w-full p-6 border border-[#E8D8C5] shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between border-b border-[#E8D8C5]/50 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#B65332] text-white flex items-center justify-center font-bold shadow-sm">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900">{t('restockModalTitle')}</h3>
-              <p className="text-xs text-slate-500">AI-assisted procurement workflow with owner review and confirmation.</p>
+              <h3 className="text-lg font-bold text-[#49372C]">{t('restockModalTitle')}</h3>
+              <p className="text-xs text-[#49372C]/70">{t('restockModalSub')}</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 rounded-lg">
+          <button onClick={onClose} className="p-2 text-[#49372C]/50 hover:text-[#49372C] rounded-lg cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -102,89 +118,80 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
             {/* Step 1: Select Supplier & Product */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">{t('suppliers')}</label>
-                <select
+                <label className="block text-xs font-semibold text-[#49372C] mb-1">{t('suppliers')}</label>
+                <CustomDropdown
                   value={selectedSupplierId}
-                  onChange={(e) => {
-                    setSelectedSupplierId(e.target.value);
-                    const sup = suppliers.find(s => s.supplierId === e.target.value);
+                  onChange={(newSupId) => {
+                    setSelectedSupplierId(newSupId);
+                    const sup = suppliers.find(s => s.supplierId === newSupId);
                     if (sup && sup.products.length > 0) {
                       setSelectedProductId(sup.products[0].productId);
                     }
                   }}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                >
-                  {suppliers.map(s => (
-                    <option key={s.supplierId} value={s.supplierId}>
-                      {s.name} (Reliability: {s.metrics.deliveryReliabilityPercent}%)
-                    </option>
-                  ))}
-                </select>
+                  options={supplierOptions}
+                  placeholder={t('suppliers')}
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">{t('selectProduct')}</label>
-                <select
+                <label className="block text-xs font-semibold text-[#49372C] mb-1">{t('selectProduct')}</label>
+                <CustomDropdown
                   value={selectedProductId}
-                  onChange={(e) => setSelectedProductId(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                >
-                  {currentSupplier?.products.map(p => (
-                    <option key={p.productId} value={p.productId}>
-                      {p.name} (${p.priceUSD.toFixed(2)} / {p.unit}) — Current Stock: {p.stockAvailable}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(newProdId) => setSelectedProductId(newProdId)}
+                  options={productOptions}
+                  placeholder={t('selectProduct')}
+                />
               </div>
             </div>
 
             {/* Quantity & Estimated Cost */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center bg-[#F7F1E9] p-4 rounded-xl border border-[#E8D8C5]">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">{t('requiredQuantity')}</label>
+                <label className="block text-xs font-semibold text-[#49372C] mb-1">{t('requiredQuantity')}</label>
                 <input
                   type="number"
                   min="1"
                   value={quantity}
                   onChange={(e) => setQuantity(Number(e.target.value))}
-                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full bg-white border border-[#E8D8C5] rounded-lg px-3 py-2 text-xs font-bold text-[#49372C] focus:outline-none focus:ring-2 focus:ring-[#B65332]/20"
                 />
               </div>
               <div className="text-right">
-                <span className="text-[11px] text-slate-500 block">{t('estimatedTotalCost')}</span>
-                <span className="text-xl font-bold text-emerald-700">${estimatedCost.toFixed(2)} USD</span>
+                <span className="text-[11px] text-[#49372C]/70 block">{t('estimatedTotalCost')}</span>
+                <span className="text-xl font-bold text-[#B65332]">${estimatedCost.toFixed(2)} USD</span>
               </div>
             </div>
 
             {/* AI Supplier Analysis button & results */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <Bot className="w-4 h-4 text-emerald-600" /> {t('aiSupplierAnalysis')}
+                <span className="text-xs font-bold text-[#49372C] flex items-center gap-1.5">
+                  <VendorLensAIIcon className="w-4 h-4 text-[#B65332]" /> {t('aiSupplierAnalysis')}
                 </span>
                 <button
+                  type="button"
                   onClick={handleRunAIAnalysis}
                   disabled={analyzing}
-                  className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-xs disabled:opacity-50 transition-colors"
+                  className="px-3 py-1.5 bg-[#49372C] hover:bg-[#392a21] text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-xs disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>{analyzing ? 'Analyzing with Groq & Hindsight...' : t('analyzeWithAI')}</span>
+                  <span>{analyzing ? t('analyzingGroqHindsight') : t('analyzeWithAI')}</span>
                 </button>
               </div>
 
               {aiAnalysis && (
-                <div className="p-3.5 bg-indigo-50/70 border border-indigo-100 rounded-xl text-xs text-slate-700 max-h-48 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+                <div className="p-3.5 bg-[#F7F1E9] border border-[#E8D8C5] rounded-xl text-xs text-[#49372C] max-h-48 overflow-y-auto leading-relaxed whitespace-pre-wrap">
                   {aiAnalysis}
                 </div>
               )}
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E8D8C5]/50">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="px-4 py-2 border border-[#E8D8C5] rounded-lg text-xs font-medium text-[#49372C] hover:bg-[#F7F1E9] cursor-pointer"
               >
                 {t('cancel')}
               </button>
@@ -192,9 +199,9 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
                 type="button"
                 onClick={handleConfirmOrder}
                 disabled={submitting || !currentProduct}
-                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm flex items-center gap-2 disabled:opacity-50 transition-colors"
+                className="px-5 py-2.5 bg-[#B65332] hover:bg-[#9E4528] text-white rounded-lg text-xs font-semibold shadow-sm flex items-center gap-2 disabled:opacity-50 transition-colors cursor-pointer"
               >
-                <span>{submitting ? 'Creating PO...' : t('confirmAndCreatePO')}</span>
+                <span>{submitting ? t('creatingPO') : t('confirmAndCreatePO')}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
