@@ -11,7 +11,7 @@ interface SupplierDetailViewProps {
   onStockUpdated: () => void;
 }
 
-const COLORS = ['#10b981', '#6366f1', '#f59e0b', '#3b82f6'];
+const COLORS = ['#059669', '#B65332', '#E8D8C5', '#49372C'];
 
 export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier, orders, onBack, onStockUpdated }) => {
   const { t } = useLanguage();
@@ -63,13 +63,13 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
   const getShopIconLarge = (supplierId: string) => {
     switch (supplierId) {
       case 'SUP-A':
-        return <Zap className="w-10 h-10 text-emerald-400" />;
+        return <Zap className="w-10 h-10 text-[#B65332]" />;
       case 'SUP-B':
-        return <Power className="w-10 h-10 text-blue-400" />;
+        return <Power className="w-10 h-10 text-[#B65332]" />;
       case 'SUP-C':
-        return <Cpu className="w-10 h-10 text-purple-400" />;
+        return <Cpu className="w-10 h-10 text-[#B65332]" />;
       default:
-        return <Store className="w-10 h-10 text-gray-300" />;
+        return <Store className="w-10 h-10 text-[#49372C]" />;
     }
   };
 
@@ -78,51 +78,51 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
       {/* Back Button */}
       <button
         onClick={onBack}
-        className="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white px-3.5 py-2 rounded-lg border border-slate-200 shadow-xs transition-colors cursor-pointer"
+        className="flex items-center gap-2 text-xs font-semibold text-[#49372C] hover:text-[#B65332] bg-white px-3.5 py-2 rounded-lg border border-[#E8D8C5] shadow-xs transition-colors cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>{t('backToDirectory')}</span>
       </button>
 
       {/* A. Supplier Header */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-white p-6 rounded-2xl border border-[#E8D8C5] shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-5">
-          <div className="w-20 h-20 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md shrink-0 border border-slate-800">
+          <div className="w-20 h-20 rounded-2xl bg-[#49372C] text-white flex items-center justify-center shadow-md shrink-0 border border-[#49372C]">
             {getShopIconLarge(supplier.supplierId)}
           </div>
           <div className="space-y-1">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{supplier.name}</h1>
+              <h1 className="text-2xl font-bold text-[#49372C] tracking-tight">{supplier.name}</h1>
               <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                 isReliable ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
               }`}>
                 {isReliable ? t('reliable') : t('delayRisk')}
               </span>
             </div>
-            <p className="text-xs text-slate-500">{supplier.description}</p>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 pt-1">
+            <p className="text-xs text-[#49372C]/70">{supplier.description}</p>
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#49372C]/80 pt-1">
               <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-slate-400" /> {t('industrialHub')} (ID: {supplier.supplierId})
+                <MapPin className="w-3.5 h-3.5 text-[#49372C]/50" /> {t('industrialHub')} (ID: {supplier.supplierId})
               </span>
               <span className="flex items-center gap-1">
-                <Mail className="w-3.5 h-3.5 text-slate-400" /> {supplier.contactEmail}
+                <Mail className="w-3.5 h-3.5 text-[#49372C]/50" /> {supplier.contactEmail}
               </span>
             </div>
           </div>
         </div>
 
         {/* Overall Score Badge */}
-        <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div className="flex items-center gap-4 bg-[#F7F1E9] p-4 rounded-xl border border-[#E8D8C5]">
           <div className="text-center">
-            <span className="text-[10px] text-slate-400 uppercase font-semibold block">{t('qualityRating')}</span>
-            <span className="text-lg font-bold text-slate-900 flex items-center justify-center gap-1 mt-0.5">
+            <span className="text-[10px] text-[#49372C]/50 uppercase font-semibold block">{t('qualityRating')}</span>
+            <span className="text-lg font-bold text-[#49372C] flex items-center justify-center gap-1 mt-0.5">
               <Star className="w-4 h-4 text-amber-500 fill-amber-500" /> {supplier.metrics.qualityRating} / 5.0
             </span>
           </div>
-          <div className="h-8 w-px bg-slate-200"></div>
+          <div className="h-8 w-px bg-[#E8D8C5]"></div>
           <div className="text-center">
-            <span className="text-[10px] text-slate-400 uppercase font-semibold block">{t('deliveryReliability')}</span>
-            <span className="text-lg font-bold text-slate-900 flex items-center justify-center gap-1 mt-0.5">
+            <span className="text-[10px] text-[#49372C]/50 uppercase font-semibold block">{t('deliveryReliability')}</span>
+            <span className="text-lg font-bold text-[#49372C] flex items-center justify-center gap-1 mt-0.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600" /> {supplier.metrics.deliveryReliabilityPercent}%
             </span>
           </div>
@@ -133,12 +133,12 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
         {/* Left 2 Cols: Products & Inventory (Manual Stock Update) + Location + Delivery Intelligence */}
         <div className="lg:col-span-2 space-y-6">
           {/* Products & Manual Stock Management */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-emerald-600" /> {t('productsAndStock')}
+          <div className="bg-white p-6 rounded-2xl border border-[#E8D8C5] shadow-xs space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E8D8C5]/50 pb-3">
+              <h2 className="text-base font-bold text-[#49372C] flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#B65332]" /> {t('productsAndStock')}
               </h2>
-              <span className="text-xs text-slate-500">{t('shopOwnersEditNote')}</span>
+              <span className="text-xs text-[#49372C]/60">{t('shopOwnersEditNote')}</span>
             </div>
 
             <div className="space-y-3">
@@ -147,46 +147,56 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
                 const currentStockVal = stockInputValues[prod.productId] !== undefined ? stockInputValues[prod.productId] : prod.stockAvailable;
 
                 return (
-                  <div key={prod.productId} className="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl border border-slate-200/60">
+                  <div key={prod.productId} className="flex items-center justify-between p-3.5 bg-[#F7F1E9]/60 rounded-xl border border-[#E8D8C5]/60">
                     <div>
-                      <h4 className="font-bold text-slate-800 text-sm">{prod.name}</h4>
-                      <p className="text-xs text-slate-500">{t('category')}: {prod.category} • {t('price')}: <strong className="text-emerald-700">${prod.priceUSD.toFixed(2)}</strong> / {prod.unit}</p>
+                      <div className="font-bold text-[#49372C] text-sm">{prod.name}</div>
+                      <div className="text-xs text-[#49372C]/60">SKU: {prod.productId} • Category: {prod.category || 'Electrical'}</div>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-4">
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-400 block font-semibold">{t('currentStock')}</span>
+                        <span className="text-[11px] text-[#49372C]/50 block font-medium">{t('unitPrice')}</span>
+                        <span className="text-sm font-semibold text-[#49372C]">${prod.priceUSD.toFixed(2)}</span>
+                      </div>
+
+                      <div className="text-right">
+                        <span className="text-[11px] text-[#49372C]/50 block font-medium">{t('stock')}</span>
                         {isEditing ? (
                           <input
                             type="number"
-                            min="0"
                             value={currentStockVal}
-                            onChange={(e) => setStockInputValues({ ...stockInputValues, [prod.productId]: Number(e.target.value) })}
-                            className="w-20 bg-white border border-emerald-500 rounded px-2 py-1 text-xs font-bold text-slate-800 focus:outline-none"
+                            onChange={(e) => setStockInputValues({ ...stockInputValues, [prod.productId]: parseInt(e.target.value) || 0 })}
+                            className="w-20 px-2 py-1 text-xs border border-[#B65332] rounded bg-white text-[#49372C] font-bold focus:outline-none"
                           />
                         ) : (
-                          <span className="text-sm font-bold text-slate-900">{prod.stockAvailable} {prod.unit}s</span>
+                          <span className={`text-sm font-bold ${prod.stockAvailable > 10 ? 'text-[#49372C]' : 'text-amber-600'}`}>
+                            {prod.stockAvailable} units
+                          </span>
                         )}
                       </div>
 
-                      {isEditing ? (
-                        <button
-                          onClick={() => handleUpdateStock(prod.productId)}
-                          className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium flex items-center gap-1 shadow-xs cursor-pointer"
-                        >
-                          <Save className="w-3.5 h-3.5" /> {t('save')}
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() => {
-                            setEditingStockProductId(prod.productId);
-                            setStockInputValues({ ...stockInputValues, [prod.productId]: prod.stockAvailable });
-                          }}
-                          className="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-medium flex items-center gap-1 cursor-pointer"
-                        >
-                          <Edit2 className="w-3.5 h-3.5" /> {t('updateStock')}
-                        </button>
-                      )}
+                      <div>
+                        {isEditing ? (
+                          <button
+                            onClick={() => handleUpdateStock(prod.productId)}
+                            className="p-2 bg-[#B65332] hover:bg-[#9E4528] text-white rounded-lg shadow-xs transition-colors cursor-pointer"
+                            title="Save stock"
+                          >
+                            <Save className="w-4 h-4" />
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => {
+                              setEditingStockProductId(prod.productId);
+                              setStockInputValues({ ...stockInputValues, [prod.productId]: prod.stockAvailable });
+                            }}
+                            className="p-2 bg-[#E8D8C5]/60 hover:bg-[#E8D8C5] text-[#49372C] rounded-lg transition-colors cursor-pointer"
+                            title="Edit stock"
+                          >
+                            <Edit2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );
@@ -194,91 +204,76 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
             </div>
           </div>
 
-          {/* Delivery Intelligence */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-blue-600" /> {t('deliveryIntelligence')}
+          {/* Delivery & Reliability Intelligence */}
+          <div className="bg-white p-6 rounded-2xl border border-[#E8D8C5] shadow-xs space-y-4">
+            <h2 className="text-base font-bold text-[#49372C] border-b border-[#E8D8C5]/50 pb-3">
+              {t('deliveryReliabilityIntelligence')}
             </h2>
-            <div className="grid grid-cols-3 gap-4">
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-center">
-                <span className="text-xs text-slate-500 block">{t('avgDeliveryDays')}</span>
-                <span className="text-xl font-bold text-slate-900 mt-1 block">{supplier.metrics.deliverySpeedDays} Days</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 bg-[#F7F1E9] rounded-xl border border-[#E8D8C5]">
+                <span className="text-xs text-[#49372C]/60 font-medium">{t('deliverySpeed')}</span>
+                <div className="text-xl font-bold text-[#49372C] mt-1">{supplier.metrics.deliverySpeedDays} Days avg</div>
+                <p className="text-[11px] text-[#49372C]/50 mt-1">Consistent regional fulfillment speed</p>
               </div>
-              <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-center">
-                <span className="text-xs text-emerald-700 block">{t('onTimePercentage')}</span>
-                <span className="text-xl font-bold text-emerald-800 mt-1 block">{supplier.metrics.deliveryReliabilityPercent}%</span>
+
+              <div className="p-4 bg-[#F7F1E9] rounded-xl border border-[#E8D8C5]">
+                <span className="text-xs text-[#49372C]/60 font-medium">{t('qualityRating')}</span>
+                <div className="text-xl font-bold text-[#49372C] mt-1">{supplier.metrics.qualityRating} / 5.0</div>
+                <p className="text-[11px] text-[#49372C]/50 mt-1">Tested against ISO standards</p>
               </div>
-              <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 text-center">
-                <span className="text-xs text-amber-700 block">{t('delayedPercentage')}</span>
-                <span className="text-xl font-bold text-amber-800 mt-1 block">{100 - supplier.metrics.deliveryReliabilityPercent}%</span>
+
+              <div className="p-4 bg-[#F7F1E9] rounded-xl border border-[#E8D8C5]">
+                <span className="text-xs text-[#49372C]/60 font-medium">{t('priceScore')}</span>
+                <div className="text-xl font-bold text-[#49372C] mt-1">{supplier.metrics.priceScore} / 100</div>
+                <p className="text-[11px] text-[#49372C]/50 mt-1">Competitive pricing tier</p>
               </div>
             </div>
-          </div>
-
-          {/* Purchase History & Reviews */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <ShoppingCart className="w-4 h-4 text-slate-600" /> {t('purchaseHistoryReviews')} ({supplierOrders.length})
-            </h2>
-            {supplierOrders.length === 0 ? (
-              <p className="text-xs text-slate-400">{t('noPurchaseHistory')}</p>
-            ) : (
-              <div className="space-y-3">
-                {supplierOrders.map(ord => (
-                  <div key={ord.orderId} className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/60 flex items-center justify-between text-xs">
-                    <div>
-                      <div className="font-bold text-slate-800">{ord.orderId} — {ord.productName} ({ord.quantity} units)</div>
-                      <p className="text-slate-500 mt-0.5">"{ord.notes}"</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="font-bold text-emerald-700 block">${ord.totalCostUSD.toFixed(2)}</span>
-                      <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold mt-1 ${
-                        ord.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-                      }`}>
-                        {ord.status}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         </div>
 
-        {/* Right Col: Location Intelligence, Product Pie Chart & AI Analysis */}
+        {/* Right Col: AI Supplier Analysis & Category Distribution */}
         <div className="space-y-6">
-          {/* B. Location Intelligence */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-rose-600" /> {t('locationIntelligence')}
-            </h2>
-            <div className="h-40 bg-slate-900 rounded-xl flex flex-col items-center justify-center p-4 text-center text-white relative overflow-hidden">
-              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:16px_16px]"></div>
-              <MapPin className="w-8 h-8 text-emerald-400 animate-bounce mb-2" />
-              <p className="font-bold text-sm">{t('industrialHub')}</p>
-              <p className="text-[11px] text-slate-300 mt-1">{t('demoLocationNote')}</p>
+          {/* AI Supplier Analysis Card */}
+          <div className="bg-white p-6 rounded-2xl border border-[#E8D8C5] shadow-xs space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-[#49372C] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#B65332]" /> {t('aiSupplierDeepDive')}
+              </h2>
             </div>
+            <p className="text-xs text-[#49372C]/70">{t('aiSupplierAnalysisDesc')}</p>
+
+            {aiAnalysisResult ? (
+              <div className="p-4 bg-[#F7F1E9] rounded-xl border border-[#E8D8C5] text-xs text-[#49372C] leading-relaxed whitespace-pre-wrap max-h-72 overflow-y-auto">
+                {aiAnalysisResult}
+              </div>
+            ) : (
+              <button
+                onClick={handleRunAiAnalysis}
+                disabled={analyzing}
+                className="w-full py-2.5 bg-[#B65332] hover:bg-[#9E4528] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                {analyzing ? <span className="animate-spin">⏳</span> : <Sparkles className="w-4 h-4" />}
+                <span>{t('runAiAnalysis')}</span>
+              </button>
+            )}
           </div>
 
-          {/* C. Product Intelligence - Pie Chart */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-indigo-600" /> {t('productIntelligence')}
-            </h2>
+          {/* Category Distribution Chart */}
+          <div className="bg-white p-6 rounded-2xl border border-[#E8D8C5] shadow-xs space-y-4">
+            <h2 className="text-base font-bold text-[#49372C]">{t('inventoryCategoryDistribution')}</h2>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
                     data={pieData}
-                    dataKey="value"
-                    nameKey="name"
                     cx="50%"
                     cy="50%"
-                    outerRadius={65}
-                    innerRadius={30}
-                    label
+                    innerRadius={50}
+                    outerRadius={80}
+                    paddingAngle={4}
+                    dataKey="value"
                   >
-                    {pieData.map((_, index) => (
+                    {pieData.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
@@ -287,31 +282,6 @@ export const SupplierDetailView: React.FC<SupplierDetailViewProps> = ({ supplier
                 </PieChart>
               </ResponsiveContainer>
             </div>
-          </div>
-
-          {/* G. AI Supplier Analysis */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-indigo-600" /> {t('aiSupplierAnalysis')}
-              </h2>
-            </div>
-            <p className="text-xs text-slate-500">{t('runAiAnalysisPrompt')}</p>
-
-            <button
-              onClick={handleRunAiAnalysis}
-              disabled={analyzing}
-              className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>{analyzing ? t('analyzingSupplier') : t('analyzeWithAI')}</span>
-            </button>
-
-            {aiAnalysisResult && (
-              <div className="p-4 bg-indigo-50/70 border border-indigo-100 rounded-xl text-xs text-slate-700 leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto">
-                {aiAnalysisResult}
-              </div>
-            )}
           </div>
         </div>
       </div>

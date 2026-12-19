@@ -116,14 +116,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-[#E8D8C5] shadow-xs">
         <div>
-          <h2 className={`text-xl font-bold text-slate-900 ${language === 'en' ? 'font-script-en text-2xl' : ''}`}>{t('overviewTitle')}</h2>
-          <p className="text-sm text-slate-500">{t('overviewSubtitle')}</p>
+          <h2 className={`text-xl font-bold text-[#49372C] ${language === 'en' ? 'font-script-en text-2xl' : ''}`}>{t('overviewTitle')}</h2>
+          <p className="text-sm text-[#49372C]/70">{t('overviewSubtitle')}</p>
         </div>
         <button
           onClick={() => onNavigateAgent('Which supplier should I choose for 100 electrical switches? I need them urgently.')}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm rounded-lg shadow-sm transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B65332] hover:bg-[#9E4528] text-white font-medium text-sm rounded-lg shadow-sm transition-colors cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
           <span>{t('askAIAgent')}</span>
@@ -143,21 +143,21 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               onNavigateTab('suppliers');
             }
           }}
-          className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+          className="bg-white p-5 rounded-xl border border-[#E8D8C5] shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-[#B65332] hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B65332]"
           title={t('clickToViewSuppliers')}
         >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('totalSuppliers')}</span>
-            <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <span className="text-sm font-medium text-[#49372C]/70 group-hover:text-[#49372C] transition-colors">{t('totalSuppliers')}</span>
+            <div className="p-2 rounded-lg bg-[#E8D8C5]/40 text-[#B65332] group-hover:bg-[#B65332] group-hover:text-white transition-colors">
               <Building2 className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-slate-900">{suppliers.length}</span>
+              <span className="text-2xl font-bold text-[#49372C]">{suppliers.length}</span>
               <span className="text-xs text-emerald-600 font-semibold">{t('activeCatalog')}</span>
             </div>
-            <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors" />
+            <ArrowUpRight className="w-4 h-4 text-[#49372C]/40 group-hover:text-[#49372C] transition-colors" />
           </div>
         </div>
 
@@ -184,18 +184,18 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               setShowOrdersPopover(false);
             }
           }}
-          className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="relative bg-white p-5 rounded-xl border border-[#E8D8C5] shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-[#B65332] hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B65332]"
         >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('activeOrders')}</span>
-            <div className="p-2 rounded-lg bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <span className="text-sm font-medium text-[#49372C]/70 group-hover:text-[#49372C] transition-colors">{t('activeOrders')}</span>
+            <div className="p-2 rounded-lg bg-[#E8D8C5]/40 text-[#B65332] group-hover:bg-[#B65332] group-hover:text-white transition-colors">
               <ShoppingCart className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-slate-900">{orders.length}</span>
-              <span className="text-xs text-slate-500">{t('trackedInSystem')}</span>
+              <span className="text-2xl font-bold text-[#49372C]">{orders.length}</span>
+              <span className="text-xs text-[#49372C]/60">{t('trackedInSystem')}</span>
             </div>
           </div>
         </div>
@@ -223,17 +223,17 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               setShowReliabilityPopover(false);
             }
           }}
-          className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+          className="relative bg-white p-5 rounded-xl border border-[#E8D8C5] shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-[#B65332] hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B65332]"
         >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('avgReliability')}</span>
-            <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+            <span className="text-sm font-medium text-[#49372C]/70 group-hover:text-[#49372C] transition-colors">{t('avgReliability')}</span>
+            <div className="p-2 rounded-lg bg-[#E8D8C5]/40 text-[#B65332] group-hover:bg-[#B65332] group-hover:text-white transition-colors">
               <Award className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-slate-900">{avgReliability}%</span>
+              <span className="text-2xl font-bold text-[#49372C]">{avgReliability}%</span>
               <span className="text-xs text-emerald-600 font-semibold">{t('thisMonthPlus')}</span>
             </div>
           </div>
@@ -262,18 +262,18 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               setShowMemoryPopover(false);
             }
           }}
-          className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+          className="relative bg-white p-5 rounded-xl border border-[#E8D8C5] shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-[#B65332] hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B65332]"
         >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('memoryBanks')}</span>
-            <div className="p-2 rounded-lg bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+            <span className="text-sm font-medium text-[#49372C]/70 group-hover:text-[#49372C] transition-colors">{t('memoryBanks')}</span>
+            <div className="p-2 rounded-lg bg-[#E8D8C5]/40 text-[#B65332] group-hover:bg-[#B65332] group-hover:text-white transition-colors">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-slate-900">3+</span>
-              <span className="text-xs text-purple-600 font-semibold">{t('activeContexts')}</span>
+              <span className="text-2xl font-bold text-[#49372C]">3+</span>
+              <span className="text-xs text-emerald-600 font-semibold">{t('activeContexts')}</span>
             </div>
           </div>
         </div>
@@ -291,29 +291,29 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
             width: '320px',
             zIndex: 999999,
           }}
-          className="bg-white rounded-xl shadow-2xl border border-slate-200 p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
+          className="bg-white rounded-xl shadow-2xl border border-[#E8D8C5] p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
         >
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('activeOrders')} ({orders.length})</span>
-            <span className="text-[10px] bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full">Live Feed</span>
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E8D8C5]/50">
+            <span className="text-xs font-bold text-[#49372C] uppercase tracking-wider">{t('activeOrders')} ({orders.length})</span>
+            <span className="text-[10px] bg-[#E8D8C5]/50 text-[#B65332] font-semibold px-2 py-0.5 rounded-full">Live Feed</span>
           </div>
           <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
             {orders.slice(0, 4).map(ord => (
-              <div key={ord.orderId} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
-                <div className="flex items-center justify-between font-semibold text-slate-800">
+              <div key={ord.orderId} className="p-2.5 rounded-lg bg-[#F7F1E9] border border-[#E8D8C5] text-xs space-y-1">
+                <div className="flex items-center justify-between font-semibold text-[#49372C]">
                   <span>{ord.orderId} — {ord.supplierName}</span>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                     ord.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                   }`}>{ord.status}</span>
                 </div>
-                <div className="text-slate-500 flex justify-between">
+                <div className="text-[#49372C]/70 flex justify-between">
                   <span>{ord.productName} (Qty: {ord.quantity})</span>
-                  <span className="font-semibold text-slate-700">${ord.totalCostUSD.toFixed(2)}</span>
+                  <span className="font-semibold text-[#49372C]">${ord.totalCostUSD.toFixed(2)}</span>
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+          <p className="text-[10px] text-[#49372C]/50 mt-2.5 text-center">Hover or tap outside to dismiss</p>
         </div>,
         document.body
       )}
@@ -329,30 +329,30 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
             width: '320px',
             zIndex: 999999,
           }}
-          className="bg-white rounded-xl shadow-2xl border border-slate-200 p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
+          className="bg-white rounded-xl shadow-2xl border border-[#E8D8C5] p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
         >
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('avgReliability')} Breakdown</span>
-            <span className="text-[10px] bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">{suppliers.length} Suppliers</span>
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E8D8C5]/50">
+            <span className="text-xs font-bold text-[#49372C] uppercase tracking-wider">{t('avgReliability')} Breakdown</span>
+            <span className="text-[10px] bg-[#E8D8C5]/50 text-[#B65332] font-semibold px-2 py-0.5 rounded-full">{suppliers.length} Suppliers</span>
           </div>
           <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
             {suppliers.map(sup => (
-              <div key={sup.supplierId} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1.5">
-                <div className="flex items-center justify-between font-semibold text-slate-800">
+              <div key={sup.supplierId} className="p-2.5 rounded-lg bg-[#F7F1E9] border border-[#E8D8C5] text-xs space-y-1.5">
+                <div className="flex items-center justify-between font-semibold text-[#49372C]">
                   <span>{sup.name}</span>
-                  <span className="text-indigo-700 font-bold">{sup.metrics.deliveryReliabilityPercent}%</span>
+                  <span className="text-[#B65332] font-bold">{sup.metrics.deliveryReliabilityPercent}%</span>
                 </div>
-                <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-indigo-600 h-1.5 rounded-full" style={{ width: `${sup.metrics.deliveryReliabilityPercent}%` }}></div>
+                <div className="w-full bg-[#E8D8C5] rounded-full h-1.5 overflow-hidden">
+                  <div className="bg-[#B65332] h-1.5 rounded-full" style={{ width: `${sup.metrics.deliveryReliabilityPercent}%` }}></div>
                 </div>
-                <div className="text-[11px] text-slate-500 flex justify-between">
+                <div className="text-[11px] text-[#49372C]/70 flex justify-between">
                   <span>Quality: {sup.metrics.qualityRating} / 5.0</span>
                   <span>Lead time: {sup.metrics.deliverySpeedDays}d</span>
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+          <p className="text-[10px] text-[#49372C]/50 mt-2.5 text-center">Hover or tap outside to dismiss</p>
         </div>,
         document.body
       )}
@@ -368,81 +368,81 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
             width: '320px',
             zIndex: 999999,
           }}
-          className="bg-white rounded-xl shadow-2xl border border-slate-200 p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
+          className="bg-white rounded-xl shadow-2xl border border-[#E8D8C5] p-4 text-left animate-in fade-in zoom-in-95 duration-150 font-sans"
         >
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-            <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('memoryIntelligence')}</span>
-            <span className="text-[10px] bg-purple-50 text-purple-700 font-semibold px-2 py-0.5 rounded-full">Active Sync</span>
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E8D8C5]/50">
+            <span className="text-xs font-bold text-[#49372C] uppercase tracking-wider">{t('memoryIntelligence')}</span>
+            <span className="text-[10px] bg-[#E8D8C5]/50 text-[#B65332] font-semibold px-2 py-0.5 rounded-full">Active Sync</span>
           </div>
           <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
-              <div className="font-semibold text-slate-800">Supplier Strategy & Preference</div>
-              <p className="text-slate-600 text-[11px]">Supplier A prioritized for urgent electrical orders due to 98.5% historical reliability.</p>
+            <div className="p-2.5 rounded-lg bg-[#F7F1E9] border border-[#E8D8C5] text-xs space-y-1">
+              <div className="font-semibold text-[#49372C]">Supplier Strategy & Preference</div>
+              <p className="text-[#49372C]/70 text-[11px]">Supplier A prioritized for urgent electrical orders due to 98.5% historical reliability.</p>
             </div>
-            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
-              <div className="font-semibold text-slate-800">Cost Optimization Engine</div>
-              <p className="text-slate-600 text-[11px]">Bulk discounting rules stored for circuit breakers and switches across regional nodes.</p>
+            <div className="p-2.5 rounded-lg bg-[#F7F1E9] border border-[#E8D8C5] text-xs space-y-1">
+              <div className="font-semibold text-[#49372C]">Cost Optimization Engine</div>
+              <p className="text-[#49372C]/70 text-[11px]">Bulk discounting rules stored for circuit breakers and switches across regional nodes.</p>
             </div>
-            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
-              <div className="font-semibold text-slate-800">Hindsight Feedback Context</div>
-              <p className="text-slate-600 text-[11px]">Automated vendor evaluation logs integrated with Groq agent reasoning loops.</p>
+            <div className="p-2.5 rounded-lg bg-[#F7F1E9] border border-[#E8D8C5] text-xs space-y-1">
+              <div className="font-semibold text-[#49372C]">Hindsight Feedback Context</div>
+              <p className="text-[#49372C]/70 text-[11px]">Automated vendor evaluation logs integrated with Groq agent reasoning loops.</p>
             </div>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+          <p className="text-[10px] text-[#49372C]/50 mt-2.5 text-center">Hover or tap outside to dismiss</p>
         </div>,
         document.body
       )}
 
       {/* Charts & Quick Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-          <h3 className="text-base font-bold text-slate-900 mb-4">{t('reliabilityQualityComparison')}</h3>
+        <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-[#E8D8C5] shadow-xs">
+          <h3 className="text-base font-bold text-[#49372C] mb-4">{t('reliabilityQualityComparison')}</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
-                <YAxis stroke="#64748b" fontSize={12} domain={[0, 100]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E8D8C5" />
+                <XAxis dataKey="name" stroke="#49372C" fontSize={12} />
+                <YAxis stroke="#49372C" fontSize={12} domain={[0, 100]} />
                 <Tooltip />
-                <Bar dataKey="reliability" name={t('reliabilityPercent')} fill="#059669" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="quality" name={t('qualityScoreX20')} fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="reliability" name={t('reliabilityPercent')} fill="#B65332" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="quality" name={t('qualityScoreX20')} fill="#D4C2AB" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-xl border border-[#E8D8C5] shadow-xs flex flex-col justify-between">
           <div>
-            <h3 className="text-base font-bold text-slate-900 mb-2">{t('recommendedScenarios')}</h3>
-            <p className="text-xs text-slate-500 mb-4">{t('recommendedScenariosDesc')}</p>
+            <h3 className="text-base font-bold text-[#49372C] mb-2">{t('recommendedScenarios')}</h3>
+            <p className="text-xs text-[#49372C]/70 mb-4">{t('recommendedScenariosDesc')}</p>
 
             <div className="space-y-3">
               <button
                 onClick={() => onNavigateAgent('Which supplier should I choose for 100 electrical switches? I need them urgently.')}
-                className="w-full text-left p-3 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all text-xs group cursor-pointer"
+                className="w-full text-left p-3 rounded-lg border border-[#E8D8C5] hover:border-[#B65332] hover:bg-[#F7F1E9]/50 transition-all text-xs group cursor-pointer"
               >
-                <div className="font-semibold text-slate-800 group-hover:text-emerald-700 flex items-center justify-between">
+                <div className="font-semibold text-[#49372C] group-hover:text-[#B65332] flex items-center justify-between">
                   <span>{t('urgentSwitchesScenario')}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#49372C]/40 group-hover:text-[#B65332]" />
                 </div>
-                <p className="text-slate-500 mt-1">{t('urgentSwitchesDesc')}</p>
+                <p className="text-[#49372C]/60 mt-1">{t('urgentSwitchesDesc')}</p>
               </button>
 
               <button
                 onClick={() => onNavigateAgent('Compare circuit breakers across all suppliers and recommend the best value.')}
-                className="w-full text-left p-3 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all text-xs group cursor-pointer"
+                className="w-full text-left p-3 rounded-lg border border-[#E8D8C5] hover:border-[#B65332] hover:bg-[#F7F1E9]/50 transition-all text-xs group cursor-pointer"
               >
-                <div className="font-semibold text-slate-800 group-hover:text-emerald-700 flex items-center justify-between">
+                <div className="font-semibold text-[#49372C] group-hover:text-[#B65332] flex items-center justify-between">
                   <span>{t('circuitBreakerScenario')}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#49372C]/40 group-hover:text-[#B65332]" />
                 </div>
-                <p className="text-slate-500 mt-1">{t('circuitBreakerDesc')}</p>
+                <p className="text-[#49372C]/60 mt-1">{t('circuitBreakerDesc')}</p>
               </button>
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-slate-100">
-            <div className="flex items-center gap-2 text-xs text-slate-500">
+          <div className="mt-6 pt-4 border-t border-[#E8D8C5]/50">
+            <div className="flex items-center gap-2 text-xs text-[#49372C]/70">
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span>{t('memoryActiveSyncing')}</span>
             </div>
@@ -451,17 +451,17 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
       </div>
 
       {/* Recent Orders Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="text-base font-bold text-slate-900">{t('recentActivityHistory')}</h3>
-          <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">
+      <div className="bg-white rounded-xl border border-[#E8D8C5] shadow-xs overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E8D8C5] flex items-center justify-between bg-[#F7F1E9]/50">
+          <h3 className="text-base font-bold text-[#49372C]">{t('recentActivityHistory')}</h3>
+          <span className="text-xs font-semibold px-2.5 py-1 bg-[#E8D8C5]/50 text-[#49372C] rounded-md">
             {orders.length} {t('ordersLogged')}
           </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-xs">
+              <tr className="bg-[#E8D8C5]/30 border-b border-[#E8D8C5] text-[#49372C] font-semibold text-xs">
                 <th className="px-6 py-3">{t('orderId')}</th>
                 <th className="px-6 py-3">{t('supplier')}</th>
                 <th className="px-6 py-3">{t('product')}</th>
@@ -471,10 +471,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
                 <th className="px-6 py-3">{t('notes')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-slate-700">
+            <tbody className="divide-y divide-[#E8D8C5]/50 text-[#49372C]/90">
               {orders.map(order => (
-                <tr key={order.orderId} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="px-6 py-3.5 font-medium text-slate-900">{order.orderId}</td>
+                <tr key={order.orderId} className="hover:bg-[#F7F1E9]/60 transition-colors">
+                  <td className="px-6 py-3.5 font-medium text-[#49372C]">{order.orderId}</td>
                   <td className="px-6 py-3.5">{order.supplierName}</td>
                   <td className="px-6 py-3.5">{order.productName}</td>
                   <td className="px-6 py-3.5">{order.quantity}</td>
@@ -490,7 +490,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
                       {order.status}
                     </span>
                   </td>
-                  <td className="px-6 py-3.5 text-xs text-slate-500 max-w-xs truncate">{order.notes}</td>
+                  <td className="px-6 py-3.5 text-xs text-[#49372C]/60 max-w-xs truncate">{order.notes}</td>
                 </tr>
               ))}
             </tbody>

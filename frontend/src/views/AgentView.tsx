@@ -73,16 +73,16 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-7rem)] bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+    <div className="flex flex-col h-[calc(100vh-7rem)] bg-white rounded-xl border border-[#E8D8C5] shadow-xs overflow-hidden">
       {/* Header */}
-      <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+      <div className="px-6 py-4 border-b border-[#E8D8C5] bg-[#F7F1E9]/60 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-sm">
+          <div className="w-9 h-9 rounded-lg bg-[#B65332] flex items-center justify-center text-white shadow-sm">
             <VendorLensAIIcon className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="font-bold text-slate-900 text-base">{t('aiAssistantTitle')}</h2>
-            <p className="text-xs text-slate-500">{t('aiAssistantSubtitle')}</p>
+            <h2 className="font-bold text-[#49372C] text-base">{t('aiAssistantTitle')}</h2>
+            <p className="text-xs text-[#49372C]/70">{t('aiAssistantSubtitle')}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -93,14 +93,14 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
       </div>
 
       {/* Suggested Prompt Chips */}
-      <div className="px-6 py-3 bg-slate-50/70 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
-        <span className="text-xs font-medium text-slate-500 shrink-0">{t('tryAsking')}</span>
+      <div className="px-6 py-3 bg-[#F7F1E9]/40 border-b border-[#E8D8C5] flex items-center gap-2 overflow-x-auto">
+        <span className="text-xs font-medium text-[#49372C]/70 shrink-0">{t('tryAsking')}</span>
         {suggestedPrompts.map((prompt, idx) => (
           <button
             key={idx}
             onClick={() => handleSendMessage(prompt)}
             disabled={loading}
-            className="text-xs px-3 py-1.5 bg-white border border-slate-200 hover:border-emerald-500 hover:text-emerald-700 rounded-full text-slate-700 font-medium whitespace-nowrap shadow-xs transition-all disabled:opacity-50"
+            className="text-xs px-3 py-1.5 bg-white border border-[#E8D8C5] hover:border-[#B65332] hover:text-[#B65332] rounded-full text-[#49372C] font-medium whitespace-nowrap shadow-xs transition-all disabled:opacity-50"
           >
             {prompt}
           </button>
@@ -115,24 +115,24 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
             className={`flex items-start gap-4 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}
           >
             <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-              msg.role === 'user' ? 'bg-slate-800 text-white' : 'bg-emerald-600 text-white shadow-sm'
+              msg.role === 'user' ? 'bg-[#49372C] text-white' : 'bg-[#B65332] text-white shadow-sm'
             }`}>
               {msg.role === 'user' ? <User className="w-4 h-4" /> : <VendorLensAIIcon className="w-4 h-4" />}
             </div>
 
             <div className={`max-w-2xl rounded-2xl px-5 py-4 text-sm leading-relaxed ${
               msg.role === 'user'
-                ? 'bg-slate-900 text-white rounded-tr-xs'
-                : 'bg-slate-50 border border-slate-200 text-slate-800 rounded-tl-xs shadow-xs'
+                ? 'bg-[#49372C] text-white rounded-tr-xs'
+                : 'bg-[#F7F1E9]/70 border border-[#E8D8C5] text-[#49372C] rounded-tl-xs shadow-xs'
             }`}>
               <div className="whitespace-pre-wrap font-sans">{msg.content}</div>
 
               {/* Tool Execution Trace Accordion */}
               {msg.toolCallsTrace && msg.toolCallsTrace.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-slate-200/80">
+                <div className="mt-4 pt-3 border-t border-[#E8D8C5]">
                   <button
                     onClick={() => setOpenTraceIndex(openTraceIndex === index ? null : index)}
-                    className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+                    className="flex items-center gap-1.5 text-xs font-semibold text-[#B65332] hover:text-[#9E4528] transition-colors"
                   >
                     <Terminal className="w-3.5 h-3.5" />
                     <span>{t('viewToolExecutionTrace')} ({msg.toolCallsTrace.length} calls)</span>
@@ -140,13 +140,13 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
                   </button>
 
                   {openTraceIndex === index && (
-                    <div className="mt-2 space-y-2 bg-slate-900 text-slate-200 p-3 rounded-lg text-xs font-mono overflow-x-auto">
+                    <div className="mt-2 space-y-2 bg-[#49372C] text-[#E8D8C5] p-3 rounded-lg text-xs font-mono overflow-x-auto">
                       {msg.toolCallsTrace.map((trace, tIdx) => (
-                        <div key={tIdx} className="border-b border-slate-800 pb-2 last:border-0 last:pb-0">
-                          <div className="text-emerald-400 font-bold">⚡ tool: {trace.tool}</div>
-                          <div className="text-slate-400 mt-0.5">arguments: {JSON.stringify(trace.arguments)}</div>
+                        <div key={tIdx} className="border-b border-[#49372C]/80 pb-2 last:border-0 last:pb-0">
+                          <div className="text-[#B65332] font-bold">⚡ tool: {trace.tool}</div>
+                          <div className="text-[#E8D8C5]/80 mt-0.5">arguments: {JSON.stringify(trace.arguments)}</div>
                           {trace.result && (
-                            <div className="text-slate-300 mt-1 bg-slate-800 p-1.5 rounded max-h-32 overflow-y-auto">
+                            <div className="text-white mt-1 bg-black/30 p-1.5 rounded max-h-32 overflow-y-auto">
                               result: {JSON.stringify(trace.result, null, 2)}
                             </div>
                           )}
@@ -162,11 +162,11 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
 
         {loading && (
           <div className="flex items-start gap-4">
-            <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+            <div className="w-8 h-8 rounded-full bg-[#B65332] text-white flex items-center justify-center shadow-sm">
               <VendorLensAIIcon className="w-4 h-4" />
             </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-sm text-slate-600 flex items-center gap-3 shadow-xs">
-              <Loader2 className="w-4 h-4 text-emerald-600 animate-spin" />
+            <div className="bg-[#F7F1E9]/70 border border-[#E8D8C5] rounded-2xl px-5 py-4 text-sm text-[#49372C] flex items-center gap-3 shadow-xs">
+              <Loader2 className="w-4 h-4 text-[#B65332] animate-spin" />
               <span>{t('loadingAgent')}</span>
             </div>
           </div>
@@ -183,7 +183,7 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
       </div>
 
       {/* Input Form */}
-      <div className="p-4 bg-white border-t border-slate-200">
+      <div className="p-4 bg-white border-t border-[#E8D8C5]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -197,12 +197,12 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
             onChange={(e) => setInput(e.target.value)}
             placeholder={t('chatPlaceholder')}
             disabled={loading}
-            className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 disabled:opacity-50"
+            className="flex-1 bg-[#F7F1E9]/50 border border-[#E8D8C5] rounded-xl px-4 py-3 text-sm text-[#49372C] placeholder-[#49372C]/40 focus:outline-none focus:ring-2 focus:ring-[#B65332]/20 focus:border-[#B65332] disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-medium flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
+            className="px-5 py-3 bg-[#B65332] hover:bg-[#9E4528] disabled:opacity-50 text-white rounded-xl font-medium flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
           >
             <span>{t('send')}</span>
             <Send className="w-4 h-4" />
@@ -212,4 +212,3 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
     </div>
   );
 };
-
