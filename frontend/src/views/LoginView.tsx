@@ -57,7 +57,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
       <ProcurementNetworkBackground />
 
       {/* Top right language selector on login */}
-      <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium text-gray-700 shadow-sm">
+      <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-white/90 backdrop-blur-sm border border-gray-200 hover:border-gray-300 rounded-xl px-3.5 py-2 text-xs font-medium text-gray-700 shadow-md transition-all">
         <Globe className="w-3.5 h-3.5 text-gray-500" />
         <select
           value={language}

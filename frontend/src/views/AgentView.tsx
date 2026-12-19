@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Send, Bot, User, Sparkles, Terminal, ChevronDown, ChevronUp, Loader2, AlertCircle } from 'lucide-react';
+import { VendorLensAIIcon } from '../components/VendorLensAIIcon';
 import { apiClient, ChatMessage } from '../services/api';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -77,7 +78,7 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
       <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-sm">
-            <Bot className="w-5 h-5" />
+            <VendorLensAIIcon className="w-5 h-5" />
           </div>
           <div>
             <h2 className="font-bold text-slate-900 text-base">{t('aiAssistantTitle')}</h2>
@@ -116,7 +117,7 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
             <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
               msg.role === 'user' ? 'bg-slate-800 text-white' : 'bg-emerald-600 text-white shadow-sm'
             }`}>
-              {msg.role === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+              {msg.role === 'user' ? <User className="w-4 h-4" /> : <VendorLensAIIcon className="w-4 h-4" />}
             </div>
 
             <div className={`max-w-2xl rounded-2xl px-5 py-4 text-sm leading-relaxed ${
@@ -162,7 +163,7 @@ export const AgentView: React.FC<AgentViewProps> = ({ initialQuery }) => {
         {loading && (
           <div className="flex items-start gap-4">
             <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm">
-              <Bot className="w-4 h-4" />
+              <VendorLensAIIcon className="w-4 h-4" />
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-sm text-slate-600 flex items-center gap-3 shadow-xs">
               <Loader2 className="w-4 h-4 text-emerald-600 animate-spin" />

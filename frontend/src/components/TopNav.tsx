@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Search, Server, Brain, RotateCcw, CheckCircle2, AlertCircle, User, Settings, LogOut, ChevronDown, Sparkles, Globe, ShieldCheck, LayoutDashboard, Bot, Building2, History } from 'lucide-react';
+import { VendorLensAIIcon } from './VendorLensAIIcon';
 import { apiClient, UserProfile } from '../services/api';
 import { ProfileModal } from './ProfileModal';
 import { RestockModal } from './RestockModal';
@@ -69,7 +70,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
   const navItems: { id: NavTab; labelKey: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'overview', labelKey: 'overview', icon: LayoutDashboard },
-    { id: 'agent', labelKey: 'aiAgent', icon: Bot },
+    { id: 'agent', labelKey: 'aiAgent', icon: VendorLensAIIcon },
     { id: 'suppliers', labelKey: 'suppliers', icon: Building2 },
     { id: 'orders', labelKey: 'purchaseHistory', icon: History },
     { id: 'memory', labelKey: 'memoryIntelligence', icon: Brain },
@@ -148,7 +149,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           {/* Right side controls: Language, Restock with AI, Backend Status, Reset Demo, Profile */}
           <div className="flex items-center gap-3 shrink-0 ml-auto">
             {/* Language Selector */}
-            <div className="hidden sm:flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs font-medium text-gray-700">
+            <div className="hidden sm:flex items-center gap-1.5 bg-white border border-gray-200 hover:border-gray-300 rounded-xl px-3 py-1.5 text-xs font-medium text-gray-700 shadow-xs transition-all">
               <Globe className="w-3.5 h-3.5 text-gray-500" />
               <select
                 value={language}

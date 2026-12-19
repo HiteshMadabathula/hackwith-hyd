@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sparkles, Bot, CheckCircle2, ShieldCheck, ArrowRight, Package } from 'lucide-react';
+import { X, Sparkles, CheckCircle2, ShieldCheck, ArrowRight, Package } from 'lucide-react';
+import { VendorLensAIIcon } from './VendorLensAIIcon';
 import { apiClient, Supplier, Product } from '../services/api';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -112,7 +113,7 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
                       setSelectedProductId(sup.products[0].productId);
                     }
                   }}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all shadow-xs cursor-pointer"
                 >
                   {suppliers.map(s => (
                     <option key={s.supplierId} value={s.supplierId}>
@@ -127,7 +128,7 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
                 <select
                   value={selectedProductId}
                   onChange={(e) => setSelectedProductId(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all shadow-xs cursor-pointer"
                 >
                   {currentSupplier?.products.map(p => (
                     <option key={p.productId} value={p.productId}>
@@ -160,7 +161,7 @@ export const RestockModal: React.FC<RestockModalProps> = ({ onClose, onOrderCrea
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <Bot className="w-4 h-4 text-emerald-600" /> {t('aiSupplierAnalysis')}
+                  <VendorLensAIIcon className="w-4 h-4 text-emerald-600" /> {t('aiSupplierAnalysis')}
                 </span>
                 <button
                   onClick={handleRunAIAnalysis}

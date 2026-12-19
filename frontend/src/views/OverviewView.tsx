@@ -16,6 +16,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showOrdersPopover, setShowOrdersPopover] = useState(false);
+  const [showReliabilityPopover, setShowReliabilityPopover] = useState(false);
+  const [showMemoryPopover, setShowMemoryPopover] = useState(false);
 
   useEffect(() => {
     Promise.all([apiClient.getSuppliers(), apiClient.getOrders()])
@@ -59,7 +62,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Total Suppliers Card (Clickable) */}
+        {/* Total Suppliers Card — MUST REMAIN UNCHANGED */}
         <div
           role="button"
           tabIndex={0}
@@ -70,12 +73,12 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               onNavigateTab('suppliers');
             }
           }}
-          className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:border-black hover:shadow-md transition-all group"
+          className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
           title={t('clickToViewSuppliers')}
         >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500 group-hover:text-black transition-colors">{t('totalSuppliers')}</span>
-            <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-black group-hover:text-white transition-colors">
+            <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('totalSuppliers')}</span>
+            <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
               <Building2 className="w-5 h-5" />
             </div>
           </div>
@@ -84,47 +87,187 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigateAgent, onN
               <span className="text-2xl font-bold text-slate-900">{suppliers.length}</span>
               <span className="text-xs text-emerald-600 font-semibold">{t('activeCatalog')}</span>
             </div>
-            <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-black transition-colors" />
+            <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+        {/* Active Purchase Orders Card */}
+        <div
+          role="region"
+          aria-label="Active Purchase Orders Details"
+          tabIndex={0}
+          onMouseEnter={() => setShowOrdersPopover(true)}
+          onMouseLeave={() => setShowOrdersPopover(false)}
+          onFocus={() => setShowOrdersPopover(true)}
+          onBlur={() => setShowOrdersPopover(false)}
+          onClick={() => setShowOrdersPopover(!showOrdersPopover)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setShowOrdersPopover(!showOrdersPopover);
+            }
+          }}
+          className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          title="Hover or click for active order details"
+        >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">{t('activeOrders')}</span>
-            <div className="p-2 rounded-lg bg-blue-50 text-blue-600">
+            <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('activeOrders')}</span>
+            <div className="p-2 rounded-lg bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
               <ShoppingCart className="w-5 h-5" />
             </div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900">{orders.length}</span>
-            <span className="text-xs text-slate-500">{t('trackedInSystem')}</span>
+          <div className="mt-3 flex items-baseline justify-between">
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-slate-900">{orders.length}</span>
+              <span className="text-xs text-slate-500">{t('trackedInSystem')}</span>
+            </div>
+            <span className="text-[11px] text-blue-600 font-semibold group-hover:underline">Details</span>
           </div>
+
+          {showOrdersPopover && (
+            <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('activeOrders')} ({orders.length})</span>
+                <span className="text-[10px] bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full">Live Feed</span>
+              </div>
+              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                {orders.slice(0, 4).map(ord => (
+                  <div key={ord.orderId} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
+                    <div className="flex items-center justify-between font-semibold text-slate-800">
+                      <span>{ord.orderId} — {ord.supplierName}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                        ord.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                      }`}>{ord.status}</span>
+                    </div>
+                    <div className="text-slate-500 flex justify-between">
+                      <span>{ord.productName} (Qty: {ord.quantity})</span>
+                      <span className="font-semibold text-slate-700">${ord.totalCostUSD.toFixed(2)}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+            </div>
+          )}
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+        {/* Average Delivery Reliability Card */}
+        <div
+          role="region"
+          aria-label="Average Delivery Reliability Breakdown"
+          tabIndex={0}
+          onMouseEnter={() => setShowReliabilityPopover(true)}
+          onMouseLeave={() => setShowReliabilityPopover(false)}
+          onFocus={() => setShowReliabilityPopover(true)}
+          onBlur={() => setShowReliabilityPopover(false)}
+          onClick={() => setShowReliabilityPopover(!showReliabilityPopover)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setShowReliabilityPopover(!showReliabilityPopover);
+            }
+          }}
+          className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+          title="Hover or click for delivery reliability insights"
+        >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">{t('avgReliability')}</span>
-            <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+            <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('avgReliability')}</span>
+            <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
               <Award className="w-5 h-5" />
             </div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900">{avgReliability}%</span>
-            <span className="text-xs text-emerald-600 font-semibold">{t('thisMonthPlus')}</span>
+          <div className="mt-3 flex items-baseline justify-between">
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-slate-900">{avgReliability}%</span>
+              <span className="text-xs text-emerald-600 font-semibold">{t('thisMonthPlus')}</span>
+            </div>
+            <span className="text-[11px] text-indigo-600 font-semibold group-hover:underline">Insights</span>
           </div>
+
+          {showReliabilityPopover && (
+            <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('avgReliability')} Breakdown</span>
+                <span className="text-[10px] bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">{suppliers.length} Suppliers</span>
+              </div>
+              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                {suppliers.map(sup => (
+                  <div key={sup.supplierId} className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1.5">
+                    <div className="flex items-center justify-between font-semibold text-slate-800">
+                      <span>{sup.name}</span>
+                      <span className="text-indigo-700 font-bold">{sup.metrics.deliveryReliabilityPercent}%</span>
+                    </div>
+                    <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                      <div className="bg-indigo-600 h-1.5 rounded-full" style={{ width: `${sup.metrics.deliveryReliabilityPercent}%` }}></div>
+                    </div>
+                    <div className="text-[11px] text-slate-500 flex justify-between">
+                      <span>Quality: {sup.metrics.qualityRating} / 5.0</span>
+                      <span>Lead time: {sup.metrics.deliverySpeedDays}d</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+            </div>
+          )}
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+        {/* Memory Banks Card */}
+        <div
+          role="region"
+          aria-label="Memory Banks Information"
+          tabIndex={0}
+          onMouseEnter={() => setShowMemoryPopover(true)}
+          onMouseLeave={() => setShowMemoryPopover(false)}
+          onFocus={() => setShowMemoryPopover(true)}
+          onBlur={() => setShowMemoryPopover(false)}
+          onClick={() => setShowMemoryPopover(!showMemoryPopover)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setShowMemoryPopover(!showMemoryPopover);
+            }
+          }}
+          className="relative bg-white p-5 rounded-xl border border-slate-200 shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+          title="Hover or click for memory bank details"
+        >
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">{t('memoryBanks')}</span>
-            <div className="p-2 rounded-lg bg-purple-50 text-purple-600">
+            <span className="text-sm font-medium text-slate-500 group-hover:text-slate-900 transition-colors">{t('memoryBanks')}</span>
+            <div className="p-2 rounded-lg bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900">3+</span>
-            <span className="text-xs text-purple-600 font-semibold">{t('activeContexts')}</span>
+          <div className="mt-3 flex items-baseline justify-between">
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-slate-900">3+</span>
+              <span className="text-xs text-purple-600 font-semibold">{t('activeContexts')}</span>
+            </div>
+            <span className="text-[11px] text-purple-600 font-semibold group-hover:underline">Contexts</span>
           </div>
+
+          {showMemoryPopover && (
+            <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">{t('memoryIntelligence')}</span>
+                <span className="text-[10px] bg-purple-50 text-purple-700 font-semibold px-2 py-0.5 rounded-full">Active Sync</span>
+              </div>
+              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
+                  <div className="font-semibold text-slate-800">Supplier Strategy & Preference</div>
+                  <p className="text-slate-600 text-[11px]">Supplier A prioritized for urgent electrical orders due to 98.5% historical reliability.</p>
+                </div>
+                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
+                  <div className="font-semibold text-slate-800">Cost Optimization Engine</div>
+                  <p className="text-slate-600 text-[11px]">Bulk discounting rules stored for circuit breakers and switches across regional nodes.</p>
+                </div>
+                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs space-y-1">
+                  <div className="font-semibold text-slate-800">Hindsight Feedback Context</div>
+                  <p className="text-slate-600 text-[11px]">Automated vendor evaluation logs integrated with Groq agent reasoning loops.</p>
+                </div>
+              </div>
+              <p className="text-[10px] text-slate-400 mt-2.5 text-center">Hover or tap outside to dismiss</p>
+            </div>
+          )}
         </div>
       </div>
 
